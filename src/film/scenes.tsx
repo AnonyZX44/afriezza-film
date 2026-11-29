@@ -38,13 +38,14 @@ const Scene1: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const shiver = Math.sin(frame * 0.2) * 0.01;
   return (
     <>
-      <color attach="background" args={["#070a12"]} />
-      <fog attach="fog" args={["#0a0f1a", 8, 26]} />
+      <color attach="background" args={["#101a2c"]} />
+      <fog attach="fog" args={["#16233a", 10, 30]} />
       <CameraRig from={[0.4, 1.9, 7.2]} to={[-0.4, 1.6, 5.4]} look={[-0.4, 1.1, 0]} dur={dur} />
-      <ambientLight intensity={0.25} color="#7f9fd0" />
-      <directionalLight position={[-4, 8, 2]} intensity={0.7} color="#9dc0ff" />
-      <pointLight position={[2.5, 2.5, 2]} intensity={12} color="#ffb457" />
-      <Ground color="#12161f" />
+      <ambientLight intensity={0.62} color="#9fbde8" />
+      <directionalLight position={[-4, 8, 2]} intensity={1.25} color="#c2d8ff" />
+      <pointLight position={[2.5, 2.5, 2]} intensity={18} color="#ffc27a" />
+      <pointLight position={[-3, 1.6, 3]} intensity={9} color="#6f9fd8" />
+      <Ground color="#1e2836" />
       <Bridge />
       <Rain count={150} />
       <Building position={[-6, 3, -10]} size={[3, 6, 3]} />

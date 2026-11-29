@@ -102,6 +102,18 @@ const LessonCard: React.FC<{fromMs: number}> = ({fromMs}) => {
   );
 };
 
+const SceneFade: React.FC<{dur: number}> = ({dur}) => {
+  const frame = useCurrentFrame();
+  const fade = Math.min(12, Math.floor(dur / 6));
+  const opacity = interpolate(
+    frame,
+    [0, fade, dur - fade, dur],
+    [1, 0, 0, 1],
+    {extrapolateLeft: "clamp", extrapolateRight: "clamp"}
+  );
+  return <AbsoluteFill style={{backgroundColor: "#000", opacity}} />;
+};
+
 const allLines = (manifest: FilmManifest): Line[] => manifest.scenes.flatMap((s) => s.lines);
 
 export const Film: React.FC<FilmProps> = ({manifest}) => {
@@ -125,6 +137,7 @@ export const Film: React.FC<FilmProps> = ({manifest}) => {
             >
               <FilmScene scene={scene} dur={dur} />
             </ThreeCanvas>
+            <SceneFade dur={dur} />
           </Sequence>
         );
       })}
