@@ -32,11 +32,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Film"
         component={Film}
-        durationInFrames={7110}
-        fps={30}
+        durationInFrames={21330}
+        fps={90}
         width={1920}
         height={1080}
-        defaultProps={{manifest: {title: "", fps: 30, durationMs: 1000, scenes: []}}}
+        defaultProps={{manifest: {title: "", fps: 90, durationMs: 1000, scenes: []}}}
         calculateMetadata={calculateFilmMetadata}
       />
     </>

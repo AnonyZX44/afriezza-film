@@ -2,7 +2,7 @@ import React from "react";
 import {interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 import {useThree} from "@react-three/fiber";
 import {Person, SpeakerGlow} from "./three/Person";
-import {Angkot, Boxes, Bridge, Building, Cart, Crowd, Ground, Lamp, Rain} from "./three/Props";
+import {Angkot, Boxes, Bridge, Bunting, Building, Car, Cart, Crowd, Ground, Lamp, Road, Stall, Tree} from "./three/Props";
 
 export type Line = {id: string; speaker: string; text: string; startMs: number; endMs: number; file: string};
 export type SceneData = {index: number; startMs: number; endMs: number; lines: Line[]};
@@ -32,47 +32,45 @@ const CameraRig: React.FC<{from: [number, number, number]; to: [number, number, 
   return null;
 };
 
+const DayLights: React.FC<{sun?: string; intensity?: number}> = ({sun = "#fff0d0", intensity = 2.1}) => (
+  <>
+    <ambientLight intensity={1.05} color="#cfe2ff" />
+    <directionalLight position={[6, 10, 6]} intensity={intensity} color={sun} />
+    <directionalLight position={[-6, 4, -4]} intensity={0.55} color="#a9c8ff" />
+  </>
+);
+
+const Sky: React.FC<{color: string; fog: string}> = ({color, fog}) => (
+  <>
+    <color attach="background" args={[color]} />
+    <fog attach="fog" args={[fog, 24, 70]} />
+  </>
+);
+
 const Scene1: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const active = useSpeaker(scene.lines, scene.startMs);
-  const frame = useCurrentFrame();
-  const shiver = Math.sin(frame * 0.2) * 0.01;
   return (
     <>
-      <color attach="background" args={["#101a2c"]} />
-      <fog attach="fog" args={["#16233a", 10, 30]} />
-      <CameraRig from={[0.4, 1.9, 7.2]} to={[-0.4, 1.6, 5.4]} look={[-0.4, 1.1, 0]} dur={dur} />
-      <ambientLight intensity={0.62} color="#9fbde8" />
-      <directionalLight position={[-4, 8, 2]} intensity={1.25} color="#c2d8ff" />
-      <pointLight position={[2.5, 2.5, 2]} intensity={18} color="#ffc27a" />
-      <pointLight position={[-3, 1.6, 3]} intensity={9} color="#6f9fd8" />
-      <Ground color="#1e2836" />
+      <Sky color="#a9d6f2" fog="#bfe0f5" />
+      <CameraRig from={[0.6, 1.9, 7.4]} to={[-0.4, 1.6, 5.6]} look={[-0.4, 1.1, 0]} dur={dur} />
+      <DayLights sun="#fff2cf" intensity={2.2} />
+      <Ground color="#9aa6b2" />
+      <Road />
       <Bridge />
-      <Rain count={150} />
-      <Building position={[-6, 3, -10]} size={[3, 6, 3]} />
-      <Building position={[-2.6, 4, -12]} size={[2.4, 8, 2.4]} />
-      <Building position={[2.4, 3.4, -11]} size={[2.8, 7, 2.8]} />
-      <Building position={[6.4, 2.6, -9]} size={[3.2, 5, 3]} />
+      <Tree position={[-5.2, 0, -1.5]} scale={1.2} />
+      <Tree position={[4.8, 0, -2.2]} scale={1.05} leaf="#5aa96b" />
+      <Building position={[-7.5, 4, -14]} size={[3.2, 8, 3]} />
+      <Building position={[-3.4, 3, -16]} size={[2.6, 6, 2.6]} />
+      <Building position={[2.6, 3.6, -15]} size={[3, 7, 2.8]} />
+      <Building position={[7, 2.6, -13]} size={[3.4, 5, 3]} />
+      <Car position={[-6, 0, 2.4]} rotation={0} body="#e2574c" speed={0.03} />
+      <Car position={[6, 0, 3.2]} rotation={Math.PI} body="#4aa3df" speed={-0.025} />
+      <Crowd position={[-3.6, 0, 1.4]} count={4} spread={2.4} />
       <group position={[-0.6, 0, 0]}>
-        <Person
-          position={[0, 0, 0]}
-          rotation={0.5}
-          pose="sit"
-          shirt="#3d4a5c"
-          pants="#2a3038"
-          skin="#b8805a"
-          hair="#15100e"
-          scale={1}
-        />
+        <Person position={[0, 0, 0]} rotation={0.5} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
         <SpeakerGlow active={active === "afriezza"} position={[0, 0.02, 0]} />
       </group>
       <Boxes position={[0.9, 0, 0.7]} count={4} />
-      <mesh position={[-2.2, 0.01, 1.2]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[1.1, 24]} />
-        <meshBasicMaterial color="#1b3a5c" transparent opacity={0.5} />
-      </mesh>
-      <mesh position={[0, 1.62 + shiver, 0]} visible={false}>
-        <boxGeometry args={[0.01, 0.01, 0.01]} />
-      </mesh>
     </>
   );
 };
@@ -81,20 +79,27 @@ const Scene2: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const active = useSpeaker(scene.lines, scene.startMs);
   return (
     <>
-      <color attach="background" args={["#1d2a35"]} />
-      <fog attach="fog" args={["#25333f", 10, 30]} />
-      <CameraRig from={[0.2, 1.8, 6.4]} to={[0.9, 1.5, 4.6]} look={[0, 1.1, 0]} dur={dur} />
-      <ambientLight intensity={0.55} color="#ffd9a8" />
-      <directionalLight position={[4, 7, 4]} intensity={1.1} color="#ffd0a0" />
-      <Ground color="#39424c" />
-      <Building position={[-5, 2.4, -7]} size={[3, 5, 2.4]} window="#ffe2a8" />
-      <Building position={[5, 2.8, -8]} size={[3, 6, 2.4]} window="#ffe2a8" />
-      <Cart position={[0, 0, -0.6]} lit />
-      <Person position={[0.05, 0, -1.15]} rotation={0} pose="idle" shirt="#c4553f" pants="#3a2f2a" skin="#c98b62" hair="#2b1d17" />
-      <SpeakerGlow active={active === "sari"} position={[0.05, 0.02, -1.15]} color="#ff9f6b" />
-      <Person position={[0, 0, 1.35]} rotation={Math.PI} pose={active === "afriezza" ? "give" : "idle"} shirt="#3d4a5c" pants="#2a3038" skin="#b8805a" hair="#15100e" />
-      <SpeakerGlow active={active === "afriezza"} position={[0, 0.02, 1.35]} />
-      <Boxes position={[0.75, 0, 0.6]} count={5} />
+      <Sky color="#bfe2f7" fog="#cfe9fa" />
+      <CameraRig from={[0.4, 1.9, 6.8]} to={[0.9, 1.6, 4.9]} look={[0, 1.15, 0]} dur={dur} />
+      <DayLights sun="#ffe6b8" intensity={2.3} />
+      <Ground color="#a3aeb8" />
+      <Road />
+      <Building position={[-6.2, 3, -9]} size={[3.2, 6, 2.4]} color="#e8dcc8" window="#8fb6d6" />
+      <Building position={[6.2, 3.4, -10]} size={[3.2, 7, 2.4]} color="#d8e6d4" window="#8fb6d6" />
+      <Building position={[0, 2.4, -13]} size={[3.6, 5, 2.2]} color="#e6d8d0" window="#8fb6d6" />
+      <Tree position={[-3.8, 0, -1.2]} scale={1.1} />
+      <Tree position={[4.2, 0, -1.6]} scale={1.25} leaf="#59a86c" />
+      <Stall position={[0.1, 0, -0.8]} color="#e2574c" />
+      <Cart position={[0, 0, -0.5]} />
+      <Bunting position={[0, 3.1, 0.4]} count={14} span={9} />
+      <Car position={[-7, 0, 2.8]} body="#f2b134" speed={0.04} />
+      <Car position={[7, 0, 3.6]} rotation={Math.PI} body="#5ec27a" speed={-0.03} />
+      <Crowd position={[-3.4, 0, 1.6]} count={5} spread={2.6} />
+      <Person position={[0.05, 0, -1.35]} rotation={0} pose="idle" shirt="#e2574c" pants="#4a3a30" skin="#c98b62" hair="#2b1d17" />
+      <SpeakerGlow active={active === "sari"} position={[0.05, 0.02, -1.35]} color="#ffb066" />
+      <Person position={[0, 0, 1.5]} rotation={Math.PI} pose={active === "afriezza" ? "give" : "idle"} speaking={active === "afriezza"} shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
+      <SpeakerGlow active={active === "afriezza"} position={[0, 0.02, 1.5]} />
+      <Boxes position={[0.85, 0, 0.7]} count={5} />
     </>
   );
 };
@@ -103,21 +108,25 @@ const Scene3: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const active = useSpeaker(scene.lines, scene.startMs);
   return (
     <>
-      <color attach="background" args={["#2a2233"]} />
-      <fog attach="fog" args={["#3a2f3d", 12, 34]} />
-      <CameraRig from={[-1.6, 2.0, 7.4]} to={[0.4, 1.7, 5.2]} look={[0.4, 1.1, 0]} dur={dur} />
-      <ambientLight intensity={0.45} color="#ffb98a" />
-      <directionalLight position={[-3, 6, 5]} intensity={0.9} color="#ffc9a0" />
-      <Ground color="#3b3a44" />
-      <Angkot position={[2.6, 0, -1.6]} rotation={-0.35} />
-      <Lamp position={[-3.2, 0, -1]} color="#ffb457" />
-      <Building position={[-6, 3, -10]} size={[3.4, 6, 2]} window="#ffcf8a" />
-      <Building position={[7, 2.6, -9]} size={[3, 5, 2]} window="#ffcf8a" />
-      <Person position={[0.9, 0, 0]} rotation={-0.9} pose={active === "darto" ? "give" : "idle"} shirt="#2f5d6b" pants="#22292f" skin="#a9744f" hair="#1c1512" />
-      <SpeakerGlow active={active === "darto"} position={[0.9, 0.02, 0]} color="#7fd1ff" />
-      <Person position={[-0.5, 0, 1.1]} rotation={Math.PI - 0.3} pose={active === "afriezza" ? "give" : "idle"} shirt="#3d4a5c" pants="#2a3038" skin="#b8805a" hair="#15100e" />
-      <SpeakerGlow active={active === "afriezza"} position={[-0.5, 0.02, 1.1]} />
-      <Crowd position={[-4.4, 0, 1.6]} count={4} color="#242a33" />
+      <Sky color="#b7dcf4" fog="#cbe6f7" />
+      <CameraRig from={[-1.8, 2.1, 7.6]} to={[0.4, 1.7, 5.4]} look={[0.4, 1.15, 0]} dur={dur} />
+      <DayLights sun="#ffeccb" intensity={2.2} />
+      <Ground color="#98a4b0" />
+      <Road />
+      <Angkot position={[2.8, 0, -1.4]} rotation={-0.32} />
+      <Car position={[-6.5, 0, 3]} body="#e2574c" speed={0.035} />
+      <Car position={[7.5, 0, 3.8]} rotation={Math.PI} body="#a87fd0" speed={-0.03} />
+      <Lamp position={[-3.4, 0, -1]} color="#ffe2ae" />
+      <Building position={[-7, 3.2, -11]} size={[3.4, 6.4, 2.2]} color="#e4e0d2" window="#8fb6d6" />
+      <Building position={[7.5, 3, -10]} size={[3.2, 6, 2.2]} color="#dbe8f0" window="#8fb6d6" />
+      <Tree position={[-5.2, 0, 0.6]} scale={1.1} />
+      <Tree position={[5.4, 0, 0.2]} scale={1.2} leaf="#5aa96b" />
+      <Crowd position={[-4.4, 0, 1.8]} count={6} spread={3.2} />
+      <Crowd position={[1.2, 0, 3.4]} count={4} spread={2.4} colors={["#4aa3df", "#f2b134", "#5ec27a", "#e07fb5"]} />
+      <Person position={[1.0, 0, 0]} rotation={-0.9} pose={active === "darto" ? "give" : "idle"} speaking={active === "darto"} shirt="#2f7d8c" pants="#2b3540" skin="#a9744f" hair="#1c1512" />
+      <SpeakerGlow active={active === "darto"} position={[1.0, 0.02, 0]} color="#7fd1ff" />
+      <Person position={[-0.5, 0, 1.2]} rotation={Math.PI - 0.3} pose={active === "afriezza" ? "give" : "idle"} speaking={active === "afriezza"} shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
+      <SpeakerGlow active={active === "afriezza"} position={[-0.5, 0.02, 1.2]} />
     </>
   );
 };
@@ -128,23 +137,26 @@ const Scene4: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const hit = interpolate(frame, [0, 20, 200], [0, 1, 1], {extrapolateRight: "clamp"});
   return (
     <>
-      <color attach="background" args={["#1a1620"]} />
-      <fog attach="fog" args={["#241d2a", 10, 30]} />
-      <CameraRig from={[1.2, 1.9, 6.6]} to={[-0.6, 1.5, 4.8]} look={[0, 1.0, 0]} dur={dur} />
-      <ambientLight intensity={0.32} color="#c08a8a" />
-      <directionalLight position={[2, 6, 3]} intensity={0.8} color="#ff9a8a" />
-      <Ground color="#2c2732" />
-      <Building position={[-5.5, 2.6, -9]} size={[3, 5, 2]} window="#ff9a8a" />
-      <Building position={[6, 3, -10]} size={[3.2, 6, 2]} window="#ff9a8a" />
+      <Sky color="#f0d3a8" fog="#f6e0c0" />
+      <CameraRig from={[1.2, 1.9, 6.8]} to={[-0.6, 1.5, 5.0]} look={[0, 1.05, 0]} dur={dur} />
+      <DayLights sun="#ffcf94" intensity={2.4} />
+      <Ground color="#a89a86" />
+      <Road />
+      <Building position={[-6, 3, -10]} size={[3.2, 6, 2.2]} color="#e8d9c4" window="#8fb6d6" />
+      <Building position={[6.5, 3.4, -11]} size={[3.2, 6.8, 2.2]} color="#e2d0c0" window="#8fb6d6" />
+      <Tree position={[-4.6, 0, -0.6]} scale={1.15} leaf="#63a86a" />
+      <Tree position={[4.9, 0, -1.2]} scale={1.05} />
+      <Car position={[-8, 0, 3.2]} body="#4aa3df" speed={0.03} />
+      <Crowd position={[-3.2, 0, 2.2]} count={5} spread={2.8} colors={["#e2574c", "#f2b134", "#4aa3df", "#5ec27a", "#a87fd0"]} moving={false} />
       <group position={[1.1, 0.15, -0.4]} rotation={[0, 0.4, -1.35 * hit]}>
-        <Cart position={[0, 0, 0]} rotation={0} lit={false} />
+        <Cart position={[0, 0, 0]} rotation={0} />
       </group>
-      <Boxes position={[-0.2, 0.01, 1.3]} count={3} />
-      <Boxes position={[0.9, 0.01, 1.6]} count={2} />
-      <Person position={[1.3, 0, -1.2]} rotation={-0.5} pose={active === "preman" ? "angry" : "idle"} shirt="#1e2027" pants="#14161a" skin="#9c6a45" hair="#0f0c0a" scale={1.08} />
+      <Boxes position={[-0.2, 0.01, 1.4]} count={3} />
+      <Boxes position={[0.9, 0.01, 1.7]} count={2} />
+      <Person position={[1.3, 0, -1.2]} rotation={-0.5} pose={active === "preman" ? "angry" : "idle"} speaking={active === "preman"} shirt="#3a3f48" pants="#23272e" skin="#9c6a45" hair="#0f0c0a" scale={1.08} />
       <SpeakerGlow active={active === "preman"} position={[1.3, 0.02, -1.2]} color="#ff6b6b" />
-      <Person position={[-1.2, -0.15, 1.2]} rotation={0.6} pose="sit" shirt="#3d4a5c" pants="#2a3038" skin="#b8805a" hair="#15100e" />
-      <SpeakerGlow active={active === "afriezza"} position={[-1.2, 0.02, 1.2]} />
+      <Person position={[-1.2, -0.15, 1.3]} rotation={0.6} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
+      <SpeakerGlow active={active === "afriezza"} position={[-1.2, 0.02, 1.3]} />
     </>
   );
 };
@@ -153,20 +165,25 @@ const Scene5: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const active = useSpeaker(scene.lines, scene.startMs);
   return (
     <>
-      <color attach="background" args={["#0b1220"]} />
-      <fog attach="fog" args={["#0e1626", 9, 28]} />
-      <CameraRig from={[-1.4, 1.8, 6.2]} to={[0.8, 1.6, 4.6]} look={[0.2, 1.1, 0]} dur={dur} />
-      <ambientLight intensity={0.28} color="#8fb2ff" />
-      <directionalLight position={[3, 7, 2]} intensity={0.6} color="#b8d4ff" />
-      <Lamp position={[-1.8, 0, -1.2]} color="#ffc266" />
-      <Ground color="#1a2029" />
-      <Building position={[-6, 3, -10]} size={[3, 6, 2]} window="#9fd0ff" />
-      <Building position={[5.5, 2.8, -9]} size={[3, 5.5, 2]} window="#9fd0ff" />
-      <Person position={[0.2, 0, 0]} rotation={0.9} pose="idle" shirt="#1f3a5f" pants="#1a2430" skin="#8f6342" hair="#12100f" scale={1.05} />
+      <Sky color="#8fb6d9" fog="#a8c6e0" />
+      <CameraRig from={[-1.4, 1.9, 6.6]} to={[0.8, 1.6, 4.9]} look={[0.2, 1.1, 0]} dur={dur} />
+      <ambientLight intensity={0.95} color="#cfe0ff" />
+      <directionalLight position={[4, 7, 5]} intensity={1.5} color="#ffd9a8" />
+      <Ground color="#8e9aa6" />
+      <Road />
+      <Lamp position={[-1.8, 0, -1.2]} color="#ffd79a" />
+      <Building position={[-6.4, 3, -10]} size={[3, 6, 2.2]} color="#dfe6ee" window="#ffd98a" />
+      <Building position={[5.8, 3.2, -9.4]} size={[3, 6.4, 2.2]} color="#d8e4ee" window="#ffd98a" />
+      <Tree position={[-4.4, 0, 0.8]} scale={1.1} />
+      <Tree position={[4.6, 0, 0.4]} scale={1.15} leaf="#59a86c" />
+      <Car position={[-7.5, 0, 3]} body="#f2b134" speed={0.03} />
+      <Car position={[7, 0, 3.6]} rotation={Math.PI} body="#e2574c" speed={-0.035} />
+      <Crowd position={[-3.6, 0, 2.2]} count={5} spread={2.6} />
+      <Person position={[0.2, 0, 0]} rotation={0.9} pose="idle" shirt="#2f5d8c" pants="#243040" skin="#8f6342" hair="#12100f" scale={1.05} />
       <SpeakerGlow active={active === "roy"} position={[0.2, 0.02, 0]} color="#7fd1ff" />
-      <Person position={[-1.3, -0.28, 1.0]} rotation={0.2} pose="sit" shirt="#3d4a5c" pants="#2a3038" skin="#b8805a" hair="#15100e" />
-      <SpeakerGlow active={active === "afriezza"} position={[-1.3, 0.02, 1.0]} />
-      <Boxes position={[-2.1, 0, 1.6]} count={3} />
+      <Person position={[-1.3, -0.28, 1.1]} rotation={0.2} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
+      <SpeakerGlow active={active === "afriezza"} position={[-1.3, 0.02, 1.1]} />
+      <Boxes position={[-2.1, 0, 1.7]} count={3} />
     </>
   );
 };
@@ -175,28 +192,36 @@ const Scene6: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const active = useSpeaker(scene.lines, scene.startMs);
   return (
     <>
-      <color attach="background" args={["#101820"]} />
-      <fog attach="fog" args={["#16222c", 12, 32]} />
-      <CameraRig from={[-2.2, 2.1, 8]} to={[1.2, 1.7, 5.6]} look={[0.6, 1.2, 0]} dur={dur} />
-      <ambientLight intensity={0.5} color="#cfe6ff" />
-      <directionalLight position={[-4, 7, 4]} intensity={1} color="#d8ecff" />
-      <Ground color="#2a333d" />
-      <mesh position={[0, 1.4, -2]}>
-        <boxGeometry args={[4.2, 2.8, 0.4]} />
-        <meshStandardMaterial color="#1f6b57" />
+      <Sky color="#b3dbf3" fog="#c8e6f8" />
+      <CameraRig from={[-2.2, 2.1, 8.2]} to={[1.2, 1.7, 5.8]} look={[0.6, 1.2, 0]} dur={dur} />
+      <DayLights sun="#fff0cc" intensity={2.2} />
+      <Ground color="#9da9b4" />
+      <Road />
+      <mesh position={[0, 1.5, -2.2]}>
+        <boxGeometry args={[4.6, 3, 0.4]} />
+        <meshStandardMaterial color="#2f8f74" />
       </mesh>
-      <mesh position={[0, 2.4, -1.78]}>
-        <planeGeometry args={[3.6, 0.6]} />
-        <meshBasicMaterial color="#ffd166" />
+      <mesh position={[0, 2.6, -1.98]}>
+        <planeGeometry args={[4, 0.7]} />
+        <meshStandardMaterial color="#ffd166" emissive="#ffd166" emissiveIntensity={0.35} />
       </mesh>
-      <Building position={[-5.5, 2.2, -8]} size={[3, 4.4, 2]} window="#a8ffd8" />
-      <Building position={[5.5, 2.4, -8.5]} size={[3, 4.8, 2]} window="#a8ffd8" />
-      <Building position={[9, 2, -7]} size={[2.6, 4, 2]} window="#a8ffd8" />
-      <Person position={[0.5, 0, 1.4]} rotation={Math.PI - 0.25} pose={active === "afriezza" ? "give" : "idle"} shirt="#2b3b52" pants="#222b36" skin="#b8805a" hair="#15100e" />
-      <SpeakerGlow active={active === "afriezza"} position={[0.5, 0.02, 1.4]} />
-      <Person position={[-1.4, 0, 0.2]} rotation={0.7} pose={active === "linda" ? "give" : "idle"} shirt="#8a3f5c" pants="#2a2028" skin="#d2a07a" hair="#241713" />
-      <SpeakerGlow active={active === "linda"} position={[-1.4, 0.02, 0.2]} color="#ff9ecb" />
-      <Crowd position={[3.4, 0, 1.2]} count={3} color="#222a33" />
+      <mesh position={[0, 1.15, -1.98]}>
+        <planeGeometry args={[3.6, 1.2]} />
+        <meshStandardMaterial color="#bfe3f5" />
+      </mesh>
+      <Building position={[-6, 2.8, -9]} size={[3.2, 5.6, 2.2]} color="#e6ded0" window="#8fb6d6" />
+      <Building position={[6, 3, -9.5]} size={[3.2, 6, 2.2]} color="#dbe6ee" window="#8fb6d6" />
+      <Building position={[10, 2.4, -8]} size={[2.8, 4.8, 2]} color="#e8e0d6" window="#8fb6d6" />
+      <Tree position={[-3.6, 0, 0.4]} scale={1.15} />
+      <Tree position={[3.8, 0, 0.2]} scale={1.2} leaf="#5aa96b" />
+      <Car position={[-7.5, 0, 3.2]} body="#5ec27a" speed={0.03} />
+      <Car position={[7.5, 0, 3.8]} rotation={Math.PI} body="#e07fb5" speed={-0.03} />
+      <Crowd position={[3.2, 0, 1.8]} count={4} spread={2.4} />
+      <Crowd position={[-3.2, 0, 2.4]} count={3} spread={2} colors={["#4aa3df", "#f2b134", "#e2574c"]} />
+      <Person position={[0.5, 0, 1.5]} rotation={Math.PI - 0.25} pose={active === "afriezza" ? "give" : "idle"} speaking={active === "afriezza"} shirt="#3a5169" pants="#2a3644" skin="#b8805a" hair="#15100e" />
+      <SpeakerGlow active={active === "afriezza"} position={[0.5, 0.02, 1.5]} />
+      <Person position={[-1.4, 0, 0.3]} rotation={0.7} pose={active === "linda" ? "give" : "idle"} speaking={active === "linda"} shirt="#a8446a" pants="#3a2a34" skin="#d2a07a" hair="#241713" />
+      <SpeakerGlow active={active === "linda"} position={[-1.4, 0.02, 0.3]} color="#ff9ecb" />
     </>
   );
 };
@@ -205,24 +230,28 @@ const Scene7: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const active = useSpeaker(scene.lines, scene.startMs);
   return (
     <>
-      <color attach="background" args={["#0a1018"]} />
-      <fog attach="fog" args={["#0d1622", 14, 38]} />
-      <CameraRig from={[0.4, 2.4, 9]} to={[-0.8, 1.8, 6]} look={[0, 1.3, 0]} dur={dur} />
-      <ambientLight intensity={0.35} color="#9ec5ff" />
-      <directionalLight position={[5, 8, 3]} intensity={0.8} color="#cfe4ff" />
-      <Ground color="#161d27" />
-      <Building position={[-7, 3.4, -12]} size={[3.4, 7, 2.4]} window="#ffe08a" />
-      <Building position={[-3, 4.4, -14]} size={[3, 9, 2.4]} window="#ffe08a" />
-      <Building position={[1.5, 3.8, -13]} size={[3.2, 8, 2.4]} window="#ffe08a" />
-      <Building position={[6, 3, -11]} size={[3, 6, 2.4]} window="#ffe08a" />
-      <Lamp position={[-2.6, 0, -1.4]} color="#ffc266" />
+      <Sky color="#f3c58f" fog="#f7d6a8" />
+      <CameraRig from={[0.4, 2.4, 9.2]} to={[-0.8, 1.8, 6.2]} look={[0, 1.3, 0]} dur={dur} />
+      <DayLights sun="#ffb877" intensity={2.5} />
+      <Ground color="#a09585" />
+      <Road />
+      <Building position={[-7.5, 4, -13]} size={[3.4, 8, 2.6]} color="#e8d6c0" window="#ffcf8a" />
+      <Building position={[-3, 5, -15]} size={[3, 10, 2.6]} color="#dcd0c8" window="#ffcf8a" />
+      <Building position={[1.8, 4.2, -14]} size={[3.2, 8.4, 2.6]} color="#e6dcd0" window="#ffcf8a" />
+      <Building position={[6.5, 3.4, -12]} size={[3, 6.8, 2.6]} color="#ded6cc" window="#ffcf8a" />
+      <Tree position={[-5, 0, 0.6]} scale={1.2} leaf="#5aa96b" />
+      <Tree position={[4.8, 0, 0.4]} scale={1.1} />
+      <Lamp position={[-2.6, 0, -1.4]} color="#ffd79a" />
       <Cart position={[2.4, 0, -0.8]} lit />
-      <Person position={[0.4, 0, 0.9]} rotation={Math.PI - 0.2} pose="give" shirt="#1f2b3a" pants="#1a2230" skin="#b8805a" hair="#15100e" />
-      <SpeakerGlow active={active === "afriezza"} position={[0.4, 0.02, 0.9]} />
-      <Person position={[2.4, 0, -1.5]} rotation={0} pose="idle" shirt="#c4553f" pants="#3a2f2a" skin="#c98b62" hair="#2b1d17" />
-      <SpeakerGlow active={active === "sari"} position={[2.4, 0.02, -1.5]} color="#ff9f6b" />
-      <Crowd position={[-1.8, 0, 2.2]} count={5} color="#1c222b" />
-      <Boxes position={[-0.4, 0, 1.8]} count={6} />
+      <Car position={[-8, 0, 3.4]} body="#4aa3df" speed={0.035} />
+      <Car position={[8, 0, 3.9]} rotation={Math.PI} body="#e2574c" speed={-0.03} />
+      <Crowd position={[-1.8, 0, 2.4]} count={6} spread={3.2} />
+      <Crowd position={[2.8, 0, 2.8]} count={4} spread={2.2} colors={["#f2b134", "#5ec27a", "#a87fd0", "#4aa3df"]} />
+      <Person position={[0.4, 0, 1.0]} rotation={Math.PI - 0.2} pose="give" shirt="#2f4460" pants="#243040" skin="#b8805a" hair="#15100e" />
+      <SpeakerGlow active={active === "afriezza"} position={[0.4, 0.02, 1.0]} />
+      <Person position={[2.4, 0, -1.5]} rotation={0} pose="idle" shirt="#e2574c" pants="#4a3a30" skin="#c98b62" hair="#2b1d17" />
+      <SpeakerGlow active={active === "sari"} position={[2.4, 0.02, -1.5]} color="#ffb066" />
+      <Boxes position={[-0.4, 0, 1.9]} count={6} />
     </>
   );
 };
@@ -233,21 +262,25 @@ const Scene8: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
   const rise = interpolate(frame, [0, dur], [0, 1], {extrapolateRight: "clamp"});
   return (
     <>
-      <color attach="background" args={["#1b2a3a"]} />
-      <fog attach="fog" args={["#2a3c50", 14, 40]} />
-      <CameraRig from={[1.2, 1.6, 9]} to={[-0.6, 1.9, 7]} look={[0, 1.2, 0]} dur={dur} />
-      <ambientLight intensity={0.55} color="#ffd9b0" />
-      <directionalLight position={[6, 6, 6]} intensity={1.2} color="#ffc48a" />
-      <Ground color="#3a4450" />
-      <mesh position={[0, 2.2 + rise * 0.3, -12]}>
-        <circleGeometry args={[5.5, 48]} />
-        <meshBasicMaterial color="#ffb86b" transparent opacity={0.35} />
+      <Sky color="#ffd9a8" fog="#ffe3bc" />
+      <CameraRig from={[1.2, 1.7, 9.4]} to={[-0.6, 1.9, 7.2]} look={[0, 1.2, 0]} dur={dur} />
+      <DayLights sun="#ffc07a" intensity={2.6} />
+      <Ground color="#b0a48f" />
+      <Road />
+      <mesh position={[0, 3.4 + rise * 0.4, -14]}>
+        <circleGeometry args={[6.2, 48]} />
+        <meshBasicMaterial color="#ffcf8a" transparent opacity={0.55} />
       </mesh>
-      <Building position={[-7, 2, -10]} size={[3, 4, 2]} window="#ffd08a" />
-      <Building position={[7, 2.4, -10.5]} size={[3, 4.8, 2]} window="#ffd08a" />
-      <Person position={[0.2, 0, 1.2]} rotation={Math.PI} pose="walk" speed={0.06} shirt="#1f2b3a" pants="#1a2230" skin="#b8805a" hair="#15100e" scale={0.95} />
-      <SpeakerGlow active={active === "narator"} position={[0.2, 0.02, 1.2]} color="#ffd166" />
-      <Crowd position={[-3.2, 0, 2.6]} count={4} color="#252d38" />
+      <Building position={[-8, 3, -11]} size={[3.2, 6, 2.2]} color="#e8d8c4" window="#ffcf8a" />
+      <Building position={[8, 3.4, -11.5]} size={[3.2, 6.8, 2.2]} color="#e2d4c4" window="#ffcf8a" />
+      <Tree position={[-4.2, 0, 1.4]} scale={1.25} leaf="#5aa96b" />
+      <Tree position={[4.4, 0, 1.2]} scale={1.15} />
+      <Car position={[-7, 0, 3.6]} body="#f2b134" speed={0.03} />
+      <Car position={[7, 0, 4]} rotation={Math.PI} body="#4aa3df" speed={-0.03} />
+      <Crowd position={[-3.4, 0, 2.8]} count={5} spread={2.8} />
+      <Crowd position={[3.2, 0, 3]} count={4} spread={2.4} colors={["#5ec27a", "#e07fb5", "#f2b134", "#4aa3df"]} />
+      <Person position={[0.2, 0, 1.4]} rotation={Math.PI} pose="walk" speed={0.05} shirt="#2f4460" pants="#243040" skin="#b8805a" hair="#15100e" scale={0.95} />
+      <SpeakerGlow active={active === "narator"} position={[0.2, 0.02, 1.4]} color="#ffd166" />
     </>
   );
 };

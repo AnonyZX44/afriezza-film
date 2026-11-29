@@ -33,8 +33,8 @@ const loadManifest = async (): Promise<FilmManifest> => {
 export const calculateFilmMetadata: CalculateMetadataFunction<FilmProps> = async () => {
   const manifest = await loadManifest();
   return {
-    durationInFrames: Math.ceil((manifest.durationMs / 1000) * manifest.fps),
-    fps: manifest.fps,
+    durationInFrames: Math.ceil((manifest.durationMs / 1000) * 90),
+    fps: 90,
     props: {manifest},
   };
 };

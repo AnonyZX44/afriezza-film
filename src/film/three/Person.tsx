@@ -14,105 +14,168 @@ type PersonProps = {
   pose?: Pose;
   speed?: number;
   phase?: number;
+  speaking?: boolean;
+  chubby?: number;
 };
 
 export const Person: React.FC<PersonProps> = ({
   position = [0, 0, 0],
   rotation = 0,
   scale = 1,
-  skin = "#c98b62",
-  shirt = "#2f6fb0",
-  pants = "#26303f",
-  hair = "#1a1412",
+  skin = "#d99b6c",
+  shirt = "#3f7fb8",
+  pants = "#2f3a48",
+  hair = "#241a15",
   pose = "idle",
-  speed = 0.18,
+  speed = 0.16,
   phase = 0,
+  speaking = false,
+  chubby = 1,
 }) => {
   const frame = useCurrentFrame();
   const t = frame * speed + phase;
 
-  const swing = pose === "walk" ? Math.sin(t) * 0.7 : 0;
-  const bob = pose === "walk" ? Math.abs(Math.sin(t)) * 0.04 : Math.sin(t * 0.5) * 0.015;
-  const sit = pose === "sit";
-  const give = pose === "give";
+  const walking = pose === "walk";
+  const sitting = pose === "sit";
+  const giving = pose === "give";
   const angry = pose === "angry";
 
-  const armL = give ? -1.9 : angry ? -0.5 + Math.sin(t * 4) * 0.15 : -swing;
-  const armR = give ? -0.15 : angry ? -0.5 - Math.sin(t * 4) * 0.15 : swing;
-  const legL = sit ? 1.5 : swing;
-  const legR = sit ? 1.5 : -swing;
+  const swing = walking ? Math.sin(t) * 0.55 : 0;
+  const bob = walking ? Math.abs(Math.sin(t)) * 0.035 : Math.sin(t * 0.6) * 0.012;
+  const armL = giving ? -1.75 : angry ? -0.75 + Math.sin(t * 5) * 0.12 : -swing * 0.8 - 0.12;
+  const armR = giving ? -0.2 : angry ? -0.75 - Math.sin(t * 5) * 0.12 : swing * 0.8 + 0.12;
+  const legL = sitting ? 1.45 : swing * 0.6;
+  const legR = sitting ? 1.45 : -swing * 0.6;
+
+  const blink = frame % 96 < 5;
+  const talk = speaking ? 0.35 + Math.abs(Math.sin(frame * 0.55)) * 0.85 : 0.3;
+  const brow = angry ? -0.28 : speaking ? -0.06 : 0.02;
+  const headNod = speaking ? Math.sin(frame * 0.35) * 0.035 : 0;
+
+  const belly = 0.34 * chubby;
 
   return (
-    <group position={[position[0], position[1] + (sit ? -0.28 : bob), position[2]]} rotation={[0, rotation, 0]} scale={scale}>
-      <mesh position={[0, 1.62, 0]}>
-        <sphereGeometry args={[0.17, 20, 16]} />
-        <meshStandardMaterial color={skin} roughness={0.75} />
+    <group position={[position[0], position[1] + (sitting ? -0.3 : bob), position[2]]} rotation={[0, rotation, 0]} scale={scale}>
+      <mesh position={[0, 1.72 + headNod, 0]} scale={[1, 0.97, 0.96]}>
+        <sphereGeometry args={[0.3, 22, 18]} />
+        <meshStandardMaterial color={skin} roughness={0.62} />
       </mesh>
 
-      <mesh position={[0, 1.7, -0.02]} scale={[1.02, 0.78, 1.02]}>
-        <sphereGeometry args={[0.175, 20, 16]} />
-        <meshStandardMaterial color={hair} roughness={0.9} />
+      <mesh position={[-0.29, 1.72, 0]} scale={[0.6, 1, 1]}>
+        <sphereGeometry args={[0.07, 12, 10]} />
+        <meshStandardMaterial color={skin} roughness={0.62} />
+      </mesh>
+      <mesh position={[0.29, 1.72, 0]} scale={[0.6, 1, 1]}>
+        <sphereGeometry args={[0.07, 12, 10]} />
+        <meshStandardMaterial color={skin} roughness={0.62} />
       </mesh>
 
-      <mesh position={[-0.055, 1.64, 0.15]}>
-        <sphereGeometry args={[0.022, 10, 10]} />
-        <meshStandardMaterial color="#12100f" />
+      <mesh position={[0, 1.82 + headNod, -0.03]} scale={[1.03, 0.72, 1.03]}>
+        <sphereGeometry args={[0.305, 22, 16]} />
+        <meshStandardMaterial color={hair} roughness={0.88} />
       </mesh>
-      <mesh position={[0.055, 1.64, 0.15]}>
-        <sphereGeometry args={[0.022, 10, 10]} />
-        <meshStandardMaterial color="#12100f" />
-      </mesh>
-      <mesh position={[0, 1.565, 0.155]} scale={[angry ? 0.9 : 1, 1, 1]}>
-        <boxGeometry args={[0.055, 0.012, 0.01]} />
-        <meshStandardMaterial color="#6b3a2e" />
+      <mesh position={[0, 1.86 + headNod, 0.16]} rotation={[0.3, 0, 0]}>
+        <boxGeometry args={[0.34, 0.1, 0.14]} />
+        <meshStandardMaterial color={hair} roughness={0.88} />
       </mesh>
 
-      <mesh position={[0, 1.24, 0]} scale={[1, 1, 0.6]}>
-        <capsuleGeometry args={[0.15, 0.34, 6, 12]} />
-        <meshStandardMaterial color={shirt} roughness={0.85} />
-      </mesh>
+      {[-0.105, 0.105].map((x) => (
+        <group key={x} position={[x, 1.745 + headNod, 0.235]}>
+          <mesh scale={[1, blink ? 0.12 : 1, 1]}>
+            <sphereGeometry args={[0.072, 14, 12]} />
+            <meshStandardMaterial color="#fbf7f2" roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 0, 0.045]} scale={[1, blink ? 0.12 : 1, 1]}>
+            <sphereGeometry args={[0.037, 12, 10]} />
+            <meshStandardMaterial color="#2a1f1a" roughness={0.3} />
+          </mesh>
+          <mesh position={[0, 0.012, 0.062]} scale={[1, blink ? 0.12 : 1, 1]}>
+            <sphereGeometry args={[0.013, 8, 8]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+        </group>
+      ))}
 
-      <group position={[-0.21, 1.42, 0]} rotation={[0, 0, armL]}>
-        <mesh position={[0, -0.2, 0]}>
-          <capsuleGeometry args={[0.05, 0.3, 5, 10]} />
-          <meshStandardMaterial color={shirt} roughness={0.85} />
+      {[-0.105, 0.105].map((x) => (
+        <mesh key={`b${x}`} position={[x, 1.845 + headNod, 0.225]} rotation={[0, 0, brow * (x > 0 ? -1 : 1)]}>
+          <boxGeometry args={[0.1, 0.022, 0.02]} />
+          <meshStandardMaterial color={hair} />
         </mesh>
-        <mesh position={[0, -0.42, 0]}>
-          <sphereGeometry args={[0.055, 10, 10]} />
-          <meshStandardMaterial color={skin} />
+      ))}
+
+      <mesh position={[0, 1.675 + headNod, 0.27]}>
+        <sphereGeometry args={[0.032, 10, 8]} />
+        <meshStandardMaterial color="#c98560" roughness={0.7} />
+      </mesh>
+
+      <mesh position={[0, 1.585 + headNod, 0.255]} scale={[1, talk, 1]}>
+        <boxGeometry args={[0.11, 0.05, 0.03]} />
+        <meshStandardMaterial color="#7d3b32" roughness={0.55} />
+      </mesh>
+
+      {[-0.175, 0.175].map((x) => (
+        <mesh key={`c${x}`} position={[x, 1.645 + headNod, 0.2]} scale={[1, 0.7, 0.5]}>
+          <sphereGeometry args={[0.06, 12, 10]} />
+          <meshStandardMaterial color="#e08a7a" transparent opacity={0.45} />
+        </mesh>
+      ))}
+
+      <mesh position={[0, 1.46, 0]}>
+        <cylinderGeometry args={[0.085, 0.1, 0.09, 12]} />
+        <meshStandardMaterial color={skin} roughness={0.7} />
+      </mesh>
+
+      <mesh position={[0, 1.1, 0]} scale={[belly * 1.05, 1, belly * 0.92]}>
+        <sphereGeometry args={[1, 22, 18]} />
+        <meshStandardMaterial color={shirt} roughness={0.82} />
+      </mesh>
+
+      <mesh position={[0, 0.83, 0.02]} scale={[belly * 1.02, 0.62, belly * 0.95]}>
+        <sphereGeometry args={[1, 20, 16]} />
+        <meshStandardMaterial color={shirt} roughness={0.82} />
+      </mesh>
+
+      <group position={[-belly * 0.95, 1.24, 0]} rotation={[0, 0, armL]}>
+        <mesh position={[0, -0.18, 0]}>
+          <capsuleGeometry args={[0.075, 0.26, 6, 12]} />
+          <meshStandardMaterial color={shirt} roughness={0.82} />
+        </mesh>
+        <mesh position={[0, -0.38, 0]}>
+          <sphereGeometry args={[0.078, 12, 10]} />
+          <meshStandardMaterial color={skin} roughness={0.65} />
         </mesh>
       </group>
 
-      <group position={[0.21, 1.42, 0]} rotation={[0, 0, armR]}>
-        <mesh position={[0, -0.2, 0]}>
-          <capsuleGeometry args={[0.05, 0.3, 5, 10]} />
-          <meshStandardMaterial color={shirt} roughness={0.85} />
+      <group position={[belly * 0.95, 1.24, 0]} rotation={[0, 0, armR]}>
+        <mesh position={[0, -0.18, 0]}>
+          <capsuleGeometry args={[0.075, 0.26, 6, 12]} />
+          <meshStandardMaterial color={shirt} roughness={0.82} />
         </mesh>
-        <mesh position={[0, -0.42, 0]}>
-          <sphereGeometry args={[0.055, 10, 10]} />
-          <meshStandardMaterial color={skin} />
-        </mesh>
-      </group>
-
-      <group position={[-0.09, 0.86, 0]} rotation={[legL, 0, 0]}>
-        <mesh position={[0, -0.28, 0]}>
-          <capsuleGeometry args={[0.06, 0.42, 5, 10]} />
-          <meshStandardMaterial color={pants} roughness={0.9} />
-        </mesh>
-        <mesh position={[0, -0.56, 0.03]}>
-          <boxGeometry args={[0.1, 0.06, 0.2]} />
-          <meshStandardMaterial color="#161a20" />
+        <mesh position={[0, -0.38, 0]}>
+          <sphereGeometry args={[0.078, 12, 10]} />
+          <meshStandardMaterial color={skin} roughness={0.65} />
         </mesh>
       </group>
 
-      <group position={[0.09, 0.86, 0]} rotation={[legR, 0, 0]}>
-        <mesh position={[0, -0.28, 0]}>
-          <capsuleGeometry args={[0.06, 0.42, 5, 10]} />
-          <meshStandardMaterial color={pants} roughness={0.9} />
+      <group position={[-0.12, 0.62, 0]} rotation={[legL, 0, 0]}>
+        <mesh position={[0, -0.22, 0]}>
+          <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
+          <meshStandardMaterial color={pants} roughness={0.88} />
         </mesh>
-        <mesh position={[0, -0.56, 0.03]}>
-          <boxGeometry args={[0.1, 0.06, 0.2]} />
-          <meshStandardMaterial color="#161a20" />
+        <mesh position={[0, -0.44, 0.05]}>
+          <boxGeometry args={[0.14, 0.08, 0.24]} />
+          <meshStandardMaterial color="#242a32" roughness={0.8} />
+        </mesh>
+      </group>
+
+      <group position={[0.12, 0.62, 0]} rotation={[legR, 0, 0]}>
+        <mesh position={[0, -0.22, 0]}>
+          <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
+          <meshStandardMaterial color={pants} roughness={0.88} />
+        </mesh>
+        <mesh position={[0, -0.44, 0.05]}>
+          <boxGeometry args={[0.14, 0.08, 0.24]} />
+          <meshStandardMaterial color="#242a32" roughness={0.8} />
         </mesh>
       </group>
     </group>
@@ -126,11 +189,11 @@ export const SpeakerGlow: React.FC<{active: boolean; position?: [number, number,
 }) => {
   const frame = useCurrentFrame();
   if (!active) return null;
-  const pulse = 1 + Math.sin(frame * 0.16) * 0.12;
+  const pulse = 1 + Math.sin(frame * 0.14) * 0.1;
   return (
     <mesh position={position} rotation={[-Math.PI / 2, 0, 0]} scale={pulse}>
-      <ringGeometry args={[0.3, 0.4, 40]} />
-      <meshBasicMaterial color={color} transparent opacity={0.55} />
+      <ringGeometry args={[0.42, 0.56, 44]} />
+      <meshBasicMaterial color={color} transparent opacity={0.45} />
     </mesh>
   );
 };

@@ -1,11 +1,26 @@
 import React from "react";
 import {useCurrentFrame} from "remotion";
 
-export const Ground: React.FC<{color?: string; y?: number}> = ({color = "#1b2230", y = 0}) => (
-  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow={false}>
-    <planeGeometry args={[80, 80]} />
+export const Ground: React.FC<{color?: string; y?: number}> = ({color = "#8d9aa6", y = 0}) => (
+  <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]}>
+    <planeGeometry args={[90, 90]} />
     <meshStandardMaterial color={color} roughness={0.95} />
   </mesh>
+);
+
+export const Road: React.FC<{y?: number}> = ({y = 0.01}) => (
+  <group position={[0, y, 3]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[60, 5]} />
+      <meshStandardMaterial color="#4c5560" roughness={1} />
+    </mesh>
+    {Array.from({length: 12}).map((_, i) => (
+      <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-26 + i * 4.6, 0.01, 0]}>
+        <planeGeometry args={[2.2, 0.18]} />
+        <meshBasicMaterial color="#e8eef4" />
+      </mesh>
+    ))}
+  </group>
 );
 
 export const Building: React.FC<{
@@ -13,18 +28,17 @@ export const Building: React.FC<{
   size?: [number, number, number];
   color?: string;
   window?: string;
-}> = ({position, size = [2, 6, 2], color = "#232c3d", window = "#ffd98a"}) => {
+}> = ({position, size = [2, 6, 2], color = "#d8e2ec", window = "#7fa8c9"}) => {
   const [w, h, d] = size;
-  const rows = Math.max(2, Math.floor(h / 1.2));
-  const cols = Math.max(1, Math.floor(w / 0.8));
+  const rows = Math.max(2, Math.floor(h / 1.3));
+  const cols = Math.max(1, Math.floor(w / 0.9));
   const cells: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      if ((r + c) % 3 === 0) continue;
       cells.push(
-        <mesh key={`${r}-${c}`} position={[-w / 2 + 0.35 + c * 0.8, -h / 2 + 0.7 + r * 1.2, d / 2 + 0.01]}>
-          <planeGeometry args={[0.3, 0.45]} />
-          <meshBasicMaterial color={window} transparent opacity={0.55} />
+        <mesh key={`${r}-${c}`} position={[-w / 2 + 0.42 + c * 0.9, -h / 2 + 0.8 + r * 1.3, d / 2 + 0.02]}>
+          <planeGeometry args={[0.4, 0.55]} />
+          <meshStandardMaterial color={window} emissive={window} emissiveIntensity={0.15} />
         </mesh>
       );
     }
@@ -33,38 +47,264 @@ export const Building: React.FC<{
     <group position={position}>
       <mesh>
         <boxGeometry args={[w, h, d]} />
-        <meshStandardMaterial color={color} roughness={0.9} />
+        <meshStandardMaterial color={color} roughness={0.85} />
+      </mesh>
+      <mesh position={[0, h / 2 + 0.06, 0]}>
+        <boxGeometry args={[w + 0.12, 0.12, d + 0.12]} />
+        <meshStandardMaterial color="#b9c6d4" />
       </mesh>
       {cells}
     </group>
   );
 };
 
-export const Lamp: React.FC<{position: [number, number, number]; color?: string}> = ({
+export const Tree: React.FC<{position: [number, number, number]; scale?: number; leaf?: string}> = ({
   position,
-  color = "#ffb457",
+  scale = 1,
+  leaf = "#4f9b5f",
 }) => (
-  <group position={position}>
-    <mesh position={[0, 1.9, 0]}>
-      <cylinderGeometry args={[0.05, 0.06, 3.8, 8]} />
-      <meshStandardMaterial color="#2b323c" />
+  <group position={position} scale={scale}>
+    <mesh position={[0, 0.7, 0]}>
+      <cylinderGeometry args={[0.09, 0.13, 1.4, 8]} />
+      <meshStandardMaterial color="#7b5a3a" />
     </mesh>
-    <mesh position={[0.35, 3.8, 0]} rotation={[0, 0, Math.PI / 2]}>
-      <cylinderGeometry args={[0.04, 0.04, 0.8, 8]} />
-      <meshStandardMaterial color="#2b323c" />
+    <mesh position={[0, 1.55, 0]}>
+      <sphereGeometry args={[0.62, 14, 12]} />
+      <meshStandardMaterial color={leaf} roughness={0.9} />
     </mesh>
-    <mesh position={[0.7, 3.72, 0]}>
-      <sphereGeometry args={[0.16, 12, 12]} />
-      <meshBasicMaterial color={color} />
+    <mesh position={[-0.35, 1.25, 0.15]}>
+      <sphereGeometry args={[0.4, 12, 10]} />
+      <meshStandardMaterial color={leaf} roughness={0.9} />
     </mesh>
-    <pointLight position={[0.7, 3.6, 0]} intensity={9} distance={9} color={color} />
+    <mesh position={[0.36, 1.3, -0.1]}>
+      <sphereGeometry args={[0.44, 12, 10]} />
+      <meshStandardMaterial color={leaf} roughness={0.9} />
+    </mesh>
   </group>
 );
 
+export const Car: React.FC<{
+  position: [number, number, number];
+  rotation?: number;
+  body?: string;
+  speed?: number;
+}> = ({position, rotation = 0, body = "#e2574c", speed = 0}) => {
+  const frame = useCurrentFrame();
+  const x = position[0] + frame * speed;
+  return (
+    <group position={[x, position[1], position[2]]} rotation={[0, rotation, 0]}>
+      <mesh position={[0, 0.52, 0]}>
+        <boxGeometry args={[1.9, 0.55, 0.95]} />
+        <meshStandardMaterial color={body} roughness={0.5} metalness={0.15} />
+      </mesh>
+      <mesh position={[-0.1, 0.9, 0]}>
+        <boxGeometry args={[1.0, 0.45, 0.85]} />
+        <meshStandardMaterial color={body} roughness={0.45} />
+      </mesh>
+      <mesh position={[-0.1, 0.92, 0.44]}>
+        <planeGeometry args={[0.8, 0.3]} />
+        <meshStandardMaterial color="#bfe3f5" />
+      </mesh>
+      <mesh position={[-0.1, 0.92, -0.44]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.8, 0.3]} />
+        <meshStandardMaterial color="#bfe3f5" />
+      </mesh>
+      {[-0.62, 0.62].map((wx) =>
+        [-0.48, 0.48].map((wz) => (
+          <mesh key={`${wx}${wz}`} position={[wx, 0.24, wz]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.24, 0.24, 0.14, 12]} />
+            <meshStandardMaterial color="#20242b" />
+          </mesh>
+        ))
+      )}
+    </group>
+  );
+};
+
+export const Angkot: React.FC<{position: [number, number, number]; rotation?: number; body?: string}> = ({
+  position,
+  rotation = 0,
+  body = "#2fa08a",
+}) => (
+  <group position={position} rotation={[0, rotation, 0]}>
+    <mesh position={[0, 0.78, 0]}>
+      <boxGeometry args={[3.4, 1.25, 1.5]} />
+      <meshStandardMaterial color={body} roughness={0.55} />
+    </mesh>
+    <mesh position={[0.3, 1.55, 0]}>
+      <boxGeometry args={[2.4, 0.45, 1.45]} />
+      <meshStandardMaterial color={body} roughness={0.5} />
+    </mesh>
+    {[-1.15, 0.1, 1.3].map((x) => (
+      <mesh key={x} position={[x, 1.2, 0.76]}>
+        <planeGeometry args={[0.72, 0.55]} />
+        <meshStandardMaterial color="#bfe3f5" />
+      </mesh>
+    ))}
+    {[-1.15, 1.15].map((x) => (
+      <mesh key={x} position={[x, 0.32, 0.8]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.3, 0.3, 0.16, 14]} />
+        <meshStandardMaterial color="#20242b" />
+      </mesh>
+    ))}
+  </group>
+);
+
+export const Cart: React.FC<{position: [number, number, number]; rotation?: number; lit?: boolean}> = ({
+  position,
+  rotation = 0,
+  lit = false,
+}) => (
+  <group position={position} rotation={[0, rotation, 0]}>
+    <mesh position={[0, 0.55, 0]}>
+      <boxGeometry args={[1.6, 0.7, 0.9]} />
+      <meshStandardMaterial color="#b9793d" roughness={0.85} />
+    </mesh>
+    <mesh position={[0, 1.0, 0]}>
+      <boxGeometry args={[1.7, 0.08, 1.0]} />
+      <meshStandardMaterial color="#e0b070" />
+    </mesh>
+    <mesh position={[0, 1.55, -0.1]} rotation={[-0.25, 0, 0]}>
+      <boxGeometry args={[1.8, 0.06, 1.1]} />
+      <meshStandardMaterial color="#e2574c" />
+    </mesh>
+    <mesh position={[0, 1.32, 0.42]}>
+      <boxGeometry args={[1.5, 0.4, 0.06]} />
+      <meshStandardMaterial color="#f6e7c8" />
+    </mesh>
+    {[-0.6, 0.6].map((x) => (
+      <mesh key={x} position={[x, 0.22, 0.5]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.22, 0.22, 0.08, 12]} />
+        <meshStandardMaterial color="#2b3038" />
+      </mesh>
+    ))}
+    {lit ? <pointLight position={[0, 1.5, 0.5]} intensity={6} distance={6} color="#ffd79a" /> : null}
+  </group>
+);
+
+export const Stall: React.FC<{position: [number, number, number]; rotation?: number; color?: string}> = ({
+  position,
+  rotation = 0,
+  color = "#3f8fd0",
+}) => (
+  <group position={position} rotation={[0, rotation, 0]}>
+    {[-1.1, 1.1].map((x) =>
+      [-0.7, 0.7].map((z) => (
+        <mesh key={`${x}${z}`} position={[x, 1.1, z]}>
+          <cylinderGeometry args={[0.045, 0.045, 2.2, 6]} />
+          <meshStandardMaterial color="#9aa6b2" />
+        </mesh>
+      ))
+    )}
+    <mesh position={[0, 2.1, 0]} rotation={[0, 0, 0]}>
+      <boxGeometry args={[2.5, 0.08, 1.7]} />
+      <meshStandardMaterial color={color} />
+    </mesh>
+    <mesh position={[0, 0.85, 0]}>
+      <boxGeometry args={[2.3, 0.12, 1.5]} />
+      <meshStandardMaterial color="#d9c39a" />
+    </mesh>
+    {[-0.6, 0, 0.6].map((x) => (
+      <mesh key={x} position={[x, 1.02, 0.2]}>
+        <boxGeometry args={[0.45, 0.22, 0.35]} />
+        <meshStandardMaterial color="#e9b45f" />
+      </mesh>
+    ))}
+  </group>
+);
+
+export const Bunting: React.FC<{position: [number, number, number]; count?: number; span?: number}> = ({
+  position,
+  count = 12,
+  span = 8,
+}) => {
+  const flags: React.ReactNode[] = [];
+  const colors = ["#e2574c", "#f2b134", "#4aa3df", "#5ec27a", "#e07fb5"];
+  for (let i = 0; i < count; i++) {
+    const t = i / (count - 1);
+    const x = -span / 2 + t * span;
+    const y = Math.sin(t * Math.PI) * 0.5;
+    flags.push(
+      <mesh key={i} position={[x, y, 0]} rotation={[0, 0, 0]}>
+        <planeGeometry args={[0.28, 0.34]} />
+        <meshStandardMaterial color={colors[i % colors.length]} side={2} />
+      </mesh>
+    );
+  }
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.2, 0]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[span, 0.015, 0.015]} />
+        <meshStandardMaterial color="#8b7355" />
+      </mesh>
+      {flags}
+    </group>
+  );
+};
+
+export const Crowd: React.FC<{
+  position: [number, number, number];
+  count?: number;
+  spread?: number;
+  colors?: string[];
+  moving?: boolean;
+}> = ({position, count = 6, spread = 3, colors = ["#e2574c", "#4aa3df", "#f2b134", "#5ec27a", "#a87fd0"], moving = true}) => {
+  const frame = useCurrentFrame();
+  const items: React.ReactNode[] = [];
+  for (let i = 0; i < count; i++) {
+    const dir = i % 2 === 0 ? 1 : -1;
+    const base = (i - count / 2) * (spread / count);
+    const x = moving ? base + Math.sin(frame * 0.02 + i) * 0.25 : base;
+    const shirt = colors[i % colors.length];
+    const step = moving ? Math.sin(frame * 0.18 + i * 1.7) * 0.12 : 0;
+    items.push(
+      <group key={i} position={[x, 0, Math.cos(i * 1.9) * 0.6]} rotation={[0, dir * 0.3, 0]} scale={0.92 + (i % 3) * 0.06}>
+        <mesh position={[0, 0.98, 0]} scale={[0.36, 0.34, 0.32]}>
+          <sphereGeometry args={[1, 16, 14]} />
+          <meshStandardMaterial color={shirt} roughness={0.85} />
+        </mesh>
+        <mesh position={[0, 1.42, 0]} scale={[1, 0.97, 0.96]}>
+          <sphereGeometry args={[0.23, 18, 14]} />
+          <meshStandardMaterial color="#d99b6c" roughness={0.65} />
+        </mesh>
+        <mesh position={[0, 1.5, -0.02]} scale={[1.02, 0.7, 1.02]}>
+          <sphereGeometry args={[0.235, 16, 12]} />
+          <meshStandardMaterial color={i % 2 === 0 ? "#241a15" : "#3a2a1e"} roughness={0.9} />
+        </mesh>
+        {[-0.08, 0.08].map((ex) => (
+          <group key={ex} position={[ex, 1.44, 0.19]}>
+            <mesh>
+              <sphereGeometry args={[0.052, 12, 10]} />
+              <meshStandardMaterial color="#fbf7f2" />
+            </mesh>
+            <mesh position={[0, 0, 0.035]}>
+              <sphereGeometry args={[0.026, 10, 8]} />
+              <meshStandardMaterial color="#2a1f1a" />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0, 1.33, 0.2]}>
+          <boxGeometry args={[0.07, 0.02, 0.02]} />
+          <meshStandardMaterial color="#7d3b32" />
+        </mesh>
+        <mesh position={[-0.12, 0.55, 0]} rotation={[step, 0, 0]}>
+          <capsuleGeometry args={[0.07, 0.24, 5, 10]} />
+          <meshStandardMaterial color="#3a4652" />
+        </mesh>
+        <mesh position={[0.12, 0.55, 0]} rotation={[-step, 0, 0]}>
+          <capsuleGeometry args={[0.07, 0.24, 5, 10]} />
+          <meshStandardMaterial color="#3a4652" />
+        </mesh>
+      </group>
+    );
+  }
+  return <group position={position}>{items}</group>;
+};
+
 export const Rain: React.FC<{count?: number; area?: number; color?: string}> = ({
-  count = 140,
+  count = 120,
   area = 14,
-  color = "#9fc7ff",
+  color = "#cfe4ff",
 }) => {
   const frame = useCurrentFrame();
   const drops: React.ReactNode[] = [];
@@ -77,84 +317,28 @@ export const Rain: React.FC<{count?: number; area?: number; color?: string}> = (
     drops.push(
       <mesh key={i} position={[x, y, z]}>
         <boxGeometry args={[0.012, 0.28, 0.012]} />
-        <meshBasicMaterial color={color} transparent opacity={0.45} />
+        <meshBasicMaterial color={color} transparent opacity={0.4} />
       </mesh>
     );
   }
   return <group>{drops}</group>;
 };
 
-export const Cart: React.FC<{position: [number, number, number]; rotation?: number; lit?: boolean}> = ({
-  position,
-  rotation = 0,
-  lit = true,
-}) => (
-  <group position={position} rotation={[0, rotation, 0]}>
-    <mesh position={[0, 0.55, 0]}>
-      <boxGeometry args={[1.6, 0.7, 0.9]} />
-      <meshStandardMaterial color="#8a5a2b" roughness={0.85} />
-    </mesh>
-    <mesh position={[0, 1.0, 0]}>
-      <boxGeometry args={[1.7, 0.08, 1.0]} />
-      <meshStandardMaterial color="#c98f4f" />
-    </mesh>
-    <mesh position={[0, 1.55, -0.1]} rotation={[-0.25, 0, 0]}>
-      <boxGeometry args={[1.8, 0.06, 1.1]} />
-      <meshStandardMaterial color="#c0392b" />
-    </mesh>
-    {[-0.6, 0.6].map((x) => (
-      <mesh key={x} position={[x, 0.22, 0.5]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.22, 0.22, 0.08, 12]} />
-        <meshStandardMaterial color="#1b1f26" />
-      </mesh>
-    ))}
-    {lit ? <pointLight position={[0, 1.5, 0.4]} intensity={5} distance={5} color="#ffc978" /> : null}
-  </group>
-);
-
-export const Angkot: React.FC<{position: [number, number, number]; rotation?: number}> = ({
-  position,
-  rotation = 0,
-}) => (
-  <group position={position} rotation={[0, rotation, 0]}>
-    <mesh position={[0, 0.75, 0]}>
-      <boxGeometry args={[3.4, 1.2, 1.5]} />
-      <meshStandardMaterial color="#2f7d6b" roughness={0.7} />
-    </mesh>
-    <mesh position={[0.4, 1.5, 0]}>
-      <boxGeometry args={[2.2, 0.45, 1.45]} />
-      <meshStandardMaterial color="#3a917c" roughness={0.7} />
-    </mesh>
-    {[-1.1, 0.2, 1.2].map((x) => (
-      <mesh key={x} position={[x, 1.15, 0.76]}>
-        <planeGeometry args={[0.7, 0.5]} />
-        <meshStandardMaterial color="#0f1a22" emissive="#0f1a22" />
-      </mesh>
-    ))}
-    {[-1.1, 1.1].map((x) => (
-      <mesh key={x} position={[x, 0.32, 0.8]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.3, 0.3, 0.16, 14]} />
-        <meshStandardMaterial color="#14171c" />
-      </mesh>
-    ))}
-  </group>
-);
-
 export const Bridge: React.FC = () => (
   <group>
-    <mesh position={[0, 7.5, -6]}>
+    <mesh position={[0, 7.5, -7]}>
       <boxGeometry args={[26, 1.1, 9]} />
-      <meshStandardMaterial color="#2a3140" roughness={0.95} />
+      <meshStandardMaterial color="#b6c2ce" roughness={0.95} />
     </mesh>
     {[-7, -2.5, 2.5, 7].map((x) => (
-      <mesh key={x} position={[x, 4, -2]}>
-        <boxGeometry args={[0.7, 6, 0.7]} />
-        <meshStandardMaterial color="#242b38" />
+      <mesh key={x} position={[x, 4, -3]}>
+        <boxGeometry args={[0.8, 6, 0.8]} />
+        <meshStandardMaterial color="#9fadb9" />
       </mesh>
     ))}
-    <mesh position={[0, 3.2, -5.6]}>
+    <mesh position={[0, 3.2, -6.6]}>
       <boxGeometry args={[12, 0.25, 2.2]} />
-      <meshStandardMaterial color="#1d2430" />
+      <meshStandardMaterial color="#8e9aa6" />
     </mesh>
   </group>
 );
@@ -170,35 +354,30 @@ export const Boxes: React.FC<{position: [number, number, number]; count?: number
     items.push(
       <mesh key={i} position={[col * 0.34 - 0.34, 0.06 + row * 0.14, (i % 2) * 0.1]}>
         <boxGeometry args={[0.3, 0.12, 0.22]} />
-        <meshStandardMaterial color="#f2e7c9" roughness={0.9} />
+        <meshStandardMaterial color="#f7efd8" roughness={0.9} />
       </mesh>
     );
   }
   return <group position={position}>{items}</group>;
 };
 
-export const Crowd: React.FC<{position: [number, number, number]; count?: number; color?: string}> = ({
+export const Lamp: React.FC<{position: [number, number, number]; color?: string}> = ({
   position,
-  count = 5,
-  color = "#20262f",
-}) => {
-  const frame = useCurrentFrame();
-  const items: React.ReactNode[] = [];
-  for (let i = 0; i < count; i++) {
-    const x = (i - count / 2) * 0.75 + Math.sin(i * 3.1) * 0.2;
-    const y = Math.abs(Math.sin(frame * 0.05 + i)) * 0.02;
-    items.push(
-      <group key={i} position={[x, y, Math.cos(i * 2.3) * 0.4]}>
-        <mesh position={[0, 0.85, 0]}>
-          <capsuleGeometry args={[0.16, 0.5, 4, 8]} />
-          <meshStandardMaterial color={color} roughness={0.95} />
-        </mesh>
-        <mesh position={[0, 1.35, 0]}>
-          <sphereGeometry args={[0.15, 12, 10]} />
-          <meshStandardMaterial color={color} roughness={0.95} />
-        </mesh>
-      </group>
-    );
-  }
-  return <group position={position}>{items}</group>;
-};
+  color = "#ffcf8a",
+}) => (
+  <group position={position}>
+    <mesh position={[0, 1.9, 0]}>
+      <cylinderGeometry args={[0.05, 0.06, 3.8, 8]} />
+      <meshStandardMaterial color="#8b98a4" />
+    </mesh>
+    <mesh position={[0.35, 3.8, 0]} rotation={[0, 0, Math.PI / 2]}>
+      <cylinderGeometry args={[0.04, 0.04, 0.8, 8]} />
+      <meshStandardMaterial color="#8b98a4" />
+    </mesh>
+    <mesh position={[0.7, 3.72, 0]}>
+      <sphereGeometry args={[0.16, 12, 12]} />
+      <meshBasicMaterial color={color} />
+    </mesh>
+    <pointLight position={[0.7, 3.6, 0]} intensity={5} distance={8} color={color} />
+  </group>
+);
