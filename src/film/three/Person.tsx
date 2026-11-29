@@ -58,6 +58,7 @@ export const Person: React.FC<PersonProps> = ({
 
   const hipY = sitting ? 0.36 : 0.58;
   const bodyScale = chubby;
+  const drop = sitting ? 0.24 : 0;
 
   return (
     <group position={[position[0], position[1], position[2]]} rotation={[0, rotation, 0]} scale={scale}>
@@ -108,33 +109,33 @@ export const Person: React.FC<PersonProps> = ({
         </group>
       </group>
 
-      <mesh position={[0, 0.9 + breathe, 0]} scale={[0.37 * bodyScale, 0.35 * bodyScale, 0.31 * bodyScale]}>
+      <mesh position={[0, 0.9 - drop + breathe, 0]} scale={[0.37 * bodyScale, 0.35 * bodyScale, 0.31 * bodyScale]}>
         <sphereGeometry args={[1, 22, 18]} />
         <meshStandardMaterial color={shirt} roughness={0.82} />
       </mesh>
 
-      <mesh position={[0, 0.72 + breathe, 0.03]} scale={[0.34 * bodyScale, 0.26 * bodyScale, 0.29 * bodyScale]}>
+      <mesh position={[0, 0.72 - drop + breathe, 0.03]} scale={[0.34 * bodyScale, 0.26 * bodyScale, 0.29 * bodyScale]}>
         <sphereGeometry args={[1, 20, 16]} />
         <meshStandardMaterial color={shirt} roughness={0.82} />
       </mesh>
 
-      <mesh position={[0, 1.27, 0]}>
-        <cylinderGeometry args={[0.088, 0.105, 0.14, 14]} />
+      <mesh position={[0, 1.27 - drop, 0]}>
+        <cylinderGeometry args={[0.088, 0.105, 0.16, 14]} />
         <meshStandardMaterial color={skin} roughness={0.68} />
       </mesh>
 
-      <group position={[0, 1.34, 0]} rotation={[0, turn, 0]}>
+      <group position={[0, 1.34 - drop, 0]} rotation={[0, turn, 0]}>
         <mesh position={[0, 0.31 + nod, 0]} scale={[1, 0.98, 0.97]}>
           <sphereGeometry args={[0.3, 24, 20]} />
           <meshStandardMaterial color={skin} roughness={0.6} />
         </mesh>
 
-        <mesh position={[0, 0.26 + nod, -0.02]} scale={[1.03, 0.74, 1.03]}>
+        <mesh position={[0, 0.29 + nod, -0.03]} scale={[1.03, 0.66, 1.03]}>
           <sphereGeometry args={[0.305, 22, 16]} />
           <meshStandardMaterial color={hair} roughness={0.88} />
         </mesh>
-        <mesh position={[0, 0.31 + nod, 0.155]} rotation={[0.32, 0, 0]}>
-          <boxGeometry args={[0.3, 0.1, 0.13]} />
+        <mesh position={[0, 0.455 + nod, 0.14]} rotation={[0.45, 0, 0]}>
+          <boxGeometry args={[0.28, 0.075, 0.12]} />
           <meshStandardMaterial color={hair} roughness={0.88} />
         </mesh>
 
@@ -187,7 +188,7 @@ export const Person: React.FC<PersonProps> = ({
         ))}
       </group>
 
-      <group position={[-0.34 * bodyScale, 1.16, 0]} rotation={[0, 0, armL]}>
+      <group position={[-0.34 * bodyScale, 1.16 - drop, 0]} rotation={[0, 0, armL]}>
         <mesh position={[0, -0.17, 0]}>
           <capsuleGeometry args={[0.078, 0.24, 6, 12]} />
           <meshStandardMaterial color={shirt} roughness={0.82} />
@@ -198,7 +199,7 @@ export const Person: React.FC<PersonProps> = ({
         </mesh>
       </group>
 
-      <group position={[0.34 * bodyScale, 1.16, 0]} rotation={[0, 0, armR]}>
+      <group position={[0.34 * bodyScale, 1.16 - drop, 0]} rotation={[0, 0, armR]}>
         <mesh position={[0, -0.17, 0]}>
           <capsuleGeometry args={[0.078, 0.24, 6, 12]} />
           <meshStandardMaterial color={shirt} roughness={0.82} />
