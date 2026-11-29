@@ -67,7 +67,7 @@ const Scene1: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Building position={[7, 2.6, -13]} size={[3.4, 5, 3]} />
       <Car position={[-6, 0, 2.4]} rotation={0} body="#e2574c" speed={0.03} />
       <Car position={[6, 0, 3.2]} rotation={Math.PI} body="#4aa3df" speed={-0.025} />
-      <Crowd position={[-3.6, 0, 1.4]} count={4} spread={2.4} />
+      <Crowd position={[-3.6, 0, 1.4]} count={4} spread={4.2} />
       <group position={[-0.6, 0, 0]}>
         <Person position={[0, 0, 0]} rotation={0.5} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
         <SpeakerGlow active={active === "afriezza"} position={[0, 0.02, 0]} />
@@ -96,7 +96,7 @@ const Scene2: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Bunting position={[0, 3.1, 0.4]} count={14} span={9} />
       <Car position={[-7, 0, 2.8]} body="#f2b134" speed={0.04} />
       <Car position={[7, 0, 3.6]} rotation={Math.PI} body="#5ec27a" speed={-0.03} />
-      <Crowd position={[-3.4, 0, 1.6]} count={5} spread={2.6} />
+      <Crowd position={[-3.4, 0, 1.6]} count={5} spread={5} />
       <Person position={[0.05, 0, -1.35]} rotation={0} pose="idle" shirt="#e2574c" pants="#4a3a30" skin="#c98b62" hair="#2b1d17" />
       <SpeakerGlow active={active === "sari"} position={[0.05, 0.02, -1.35]} color="#ffb066" />
       <Person position={[0, 0, 1.5]} rotation={Math.PI} pose={active === "afriezza" ? "give" : "idle"} speaking={active === "afriezza"} shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
@@ -123,8 +123,8 @@ const Scene3: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Building position={[7.5, 3, -10]} size={[3.2, 6, 2.2]} color="#dbe8f0" window="#8fb6d6" />
       <Tree position={[-5.2, 0, 0.6]} scale={1.1} />
       <Tree position={[5.4, 0, 0.2]} scale={1.2} leaf="#5aa96b" />
-      <Crowd position={[-4.4, 0, 1.8]} count={6} spread={3.2} />
-      <Crowd position={[1.2, 0, 3.4]} count={4} spread={2.4} colors={["#4aa3df", "#f2b134", "#5ec27a", "#e07fb5"]} />
+      <Crowd position={[-4.4, 0, 1.8]} count={6} spread={6} />
+      <Crowd position={[1.2, 0, 3.4]} count={4} spread={4.2} colors={["#4aa3df", "#f2b134", "#5ec27a", "#e07fb5"]} />
       <Person position={[1.0, 0, 0]} rotation={-0.9} pose={active === "darto" ? "give" : "idle"} speaking={active === "darto"} shirt="#2f7d8c" pants="#2b3540" skin="#a9744f" hair="#1c1512" />
       <SpeakerGlow active={active === "darto"} position={[1.0, 0.02, 0]} color="#7fd1ff" />
       <Person position={[-0.5, 0, 1.2]} rotation={Math.PI - 0.3} pose={active === "afriezza" ? "give" : "idle"} speaking={active === "afriezza"} shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
@@ -149,7 +149,7 @@ const Scene4: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Tree position={[-4.6, 0, -0.6]} scale={1.15} leaf="#63a86a" />
       <Tree position={[4.9, 0, -1.2]} scale={1.05} />
       <Car position={[-8, 0, 3.2]} body="#4aa3df" speed={0.03} />
-      <Crowd position={[-3.2, 0, 2.2]} count={5} spread={2.8} colors={["#e2574c", "#f2b134", "#4aa3df", "#5ec27a", "#a87fd0"]} moving={false} />
+      <Crowd position={[-3.2, 0, 2.2]} count={5} spread={5} colors={["#e2574c", "#f2b134", "#4aa3df", "#5ec27a", "#a87fd0"]} moving={false} />
       <group position={[1.1, 0.15, -0.4]} rotation={[0, 0.4, -1.35 * hit]}>
         <Cart position={[0, 0, 0]} rotation={0} />
       </group>
@@ -157,7 +157,7 @@ const Scene4: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Boxes position={[0.9, 0.01, 1.7]} count={2} />
       <Person position={[1.3, 0, -1.2]} rotation={-0.5} pose={active === "preman" ? "angry" : "idle"} speaking={active === "preman"} shirt="#3a3f48" pants="#23272e" skin="#9c6a45" hair="#0f0c0a" scale={1.08} />
       <SpeakerGlow active={active === "preman"} position={[1.3, 0.02, -1.2]} color="#ff6b6b" />
-      <Person position={[-1.2, -0.15, 1.3]} rotation={0.6} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
+      <Person position={[-1.2, 0, 1.3]} rotation={0.6} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
       <SpeakerGlow active={active === "afriezza"} position={[-1.2, 0.02, 1.3]} />
     </>
   );
@@ -180,10 +180,10 @@ const Scene5: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Tree position={[4.6, 0, 0.4]} scale={1.15} leaf="#59a86c" />
       <Car position={[-7.5, 0, 3]} body="#f2b134" speed={0.03} />
       <Car position={[7, 0, 3.6]} rotation={Math.PI} body="#e2574c" speed={-0.035} />
-      <Crowd position={[-3.6, 0, 2.2]} count={5} spread={2.6} />
+      <Crowd position={[-3.6, 0, 2.2]} count={5} spread={5} />
       <Person position={[0.2, 0, 0]} rotation={0.9} pose="idle" shirt="#2f5d8c" pants="#243040" skin="#8f6342" hair="#12100f" scale={1.05} />
       <SpeakerGlow active={active === "roy"} position={[0.2, 0.02, 0]} color="#7fd1ff" />
-      <Person position={[-1.3, -0.28, 1.1]} rotation={0.2} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
+      <Person position={[-1.3, 0, 1.1]} rotation={0.2} pose="sit" shirt="#5b6b7f" pants="#3a4450" skin="#b8805a" hair="#15100e" />
       <SpeakerGlow active={active === "afriezza"} position={[-1.3, 0.02, 1.1]} />
       <Boxes position={[-2.1, 0, 1.7]} count={3} />
     </>
@@ -218,8 +218,8 @@ const Scene6: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Tree position={[3.8, 0, 0.2]} scale={1.2} leaf="#5aa96b" />
       <Car position={[-7.5, 0, 3.2]} body="#5ec27a" speed={0.03} />
       <Car position={[7.5, 0, 3.8]} rotation={Math.PI} body="#e07fb5" speed={-0.03} />
-      <Crowd position={[3.2, 0, 1.8]} count={4} spread={2.4} />
-      <Crowd position={[-3.2, 0, 2.4]} count={3} spread={2} colors={["#4aa3df", "#f2b134", "#e2574c"]} />
+      <Crowd position={[3.2, 0, 1.8]} count={4} spread={4.2} />
+      <Crowd position={[-3.2, 0, 2.4]} count={3} spread={3} colors={["#4aa3df", "#f2b134", "#e2574c"]} />
       <Person position={[0.5, 0, 1.5]} rotation={Math.PI - 0.25} pose={active === "afriezza" ? "give" : "idle"} speaking={active === "afriezza"} shirt="#3a5169" pants="#2a3644" skin="#b8805a" hair="#15100e" />
       <SpeakerGlow active={active === "afriezza"} position={[0.5, 0.02, 1.5]} />
       <Person position={[-1.4, 0, 0.3]} rotation={0.7} pose={active === "linda" ? "give" : "idle"} speaking={active === "linda"} shirt="#a8446a" pants="#3a2a34" skin="#d2a07a" hair="#241713" />
@@ -247,8 +247,8 @@ const Scene7: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Cart position={[2.4, 0, -0.8]} lit />
       <Car position={[-8, 0, 3.4]} body="#4aa3df" speed={0.035} />
       <Car position={[8, 0, 3.9]} rotation={Math.PI} body="#e2574c" speed={-0.03} />
-      <Crowd position={[-1.8, 0, 2.4]} count={6} spread={3.2} />
-      <Crowd position={[2.8, 0, 2.8]} count={4} spread={2.2} colors={["#f2b134", "#5ec27a", "#a87fd0", "#4aa3df"]} />
+      <Crowd position={[-1.8, 0, 2.4]} count={6} spread={6} />
+      <Crowd position={[2.8, 0, 2.8]} count={4} spread={4} colors={["#f2b134", "#5ec27a", "#a87fd0", "#4aa3df"]} />
       <Person position={[0.4, 0, 1.0]} rotation={Math.PI - 0.2} pose="give" shirt="#2f4460" pants="#243040" skin="#b8805a" hair="#15100e" />
       <SpeakerGlow active={active === "afriezza"} position={[0.4, 0.02, 1.0]} />
       <Person position={[2.4, 0, -1.5]} rotation={0} pose="idle" shirt="#e2574c" pants="#4a3a30" skin="#c98b62" hair="#2b1d17" />
@@ -279,8 +279,8 @@ const Scene8: React.FC<{scene: SceneData; dur: number}> = ({scene, dur}) => {
       <Tree position={[4.4, 0, 1.2]} scale={1.15} />
       <Car position={[-7, 0, 3.6]} body="#f2b134" speed={0.03} />
       <Car position={[7, 0, 4]} rotation={Math.PI} body="#4aa3df" speed={-0.03} />
-      <Crowd position={[-3.4, 0, 2.8]} count={5} spread={2.8} />
-      <Crowd position={[3.2, 0, 3]} count={4} spread={2.4} colors={["#5ec27a", "#e07fb5", "#f2b134", "#4aa3df"]} />
+      <Crowd position={[-3.4, 0, 2.8]} count={5} spread={5} />
+      <Crowd position={[3.2, 0, 3]} count={4} spread={4.2} colors={["#5ec27a", "#e07fb5", "#f2b134", "#4aa3df"]} />
       <Person position={[0.2, 0, 1.4]} rotation={Math.PI} pose="walk" speed={0.05} shirt="#2f4460" pants="#243040" skin="#b8805a" hair="#15100e" scale={0.95} />
       <SpeakerGlow active={active === "narator"} position={[0.2, 0.02, 1.4]} color="#ffd166" />
     </>

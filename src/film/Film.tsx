@@ -140,7 +140,7 @@ export const Film: React.FC<FilmProps> = ({manifest}) => {
             <ThreeCanvas
               width={width}
               height={height}
-              camera={{fov: 45, near: 0.1, far: 100, position: [0, 1.8, 7]}}
+              camera={{fov: 42, near: 0.1, far: 100, position: [0, 1.9, 7.6]}}
               gl={{antialias: false, powerPreference: "low-power"}}
               style={{backgroundColor: "#05070c"}}
             >
@@ -160,6 +160,11 @@ export const Film: React.FC<FilmProps> = ({manifest}) => {
         );
       })}
 
+      <AbsoluteFill
+        style={{
+          background: "radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 46%, rgba(6,10,18,0.42) 100%)",
+        }}
+      />
       <Subtitles lines={lines} />
       <TitleCard title={manifest.title} />
       <LessonCard fromMs={lessonFrom} />

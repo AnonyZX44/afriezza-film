@@ -251,49 +251,66 @@ export const Crowd: React.FC<{
 }> = ({position, count = 6, spread = 3, colors = ["#e2574c", "#4aa3df", "#f2b134", "#5ec27a", "#a87fd0"], moving = true}) => {
   const frame = useCurrentFrame();
   const items: React.ReactNode[] = [];
+  const step = Math.max(0.95, spread / Math.max(1, count));
   for (let i = 0; i < count; i++) {
     const dir = i % 2 === 0 ? 1 : -1;
-    const base = (i - count / 2) * (spread / count);
-    const x = moving ? base + Math.sin(frame * 0.02 + i) * 0.25 : base;
+    const base = (i - (count - 1) / 2) * step;
+    const x = moving ? base + Math.sin(frame * 0.02 + i) * 0.18 : base;
     const shirt = colors[i % colors.length];
-    const step = moving ? Math.sin(frame * 0.18 + i * 1.7) * 0.12 : 0;
+    const legSwing = moving ? Math.sin(frame * 0.16 + i * 1.7) * 0.28 : 0;
     items.push(
-      <group key={i} position={[x, 0, Math.cos(i * 1.9) * 0.6]} rotation={[0, dir * 0.3, 0]} scale={0.84 + (i % 3) * 0.05}>
-        <mesh position={[0, 0.98, 0]} scale={[0.36, 0.34, 0.32]}>
-          <sphereGeometry args={[1, 16, 14]} />
+      <group key={i} position={[x, 0, Math.cos(i * 1.9) * 0.45]} rotation={[0, dir * 0.35, 0]} scale={0.9 + (i % 3) * 0.04}>
+        <group position={[0, 0.5, 0]}>
+          <mesh position={[0, -0.21, 0]}>
+            <capsuleGeometry args={[0.075, 0.24, 5, 10]} />
+            <meshStandardMaterial color="#3a4652" />
+          </mesh>
+          <mesh position={[0, -0.46, 0.04]}>
+            <boxGeometry args={[0.14, 0.08, 0.22]} />
+            <meshStandardMaterial color="#242a32" />
+          </mesh>
+        </group>
+        <group position={[0.14, 0.5, 0]} rotation={[legSwing, 0, 0]}>
+          <mesh position={[0, -0.21, 0]}>
+            <capsuleGeometry args={[0.075, 0.24, 5, 10]} />
+            <meshStandardMaterial color="#3a4652" />
+          </mesh>
+          <mesh position={[0, -0.46, 0.04]}>
+            <boxGeometry args={[0.14, 0.08, 0.22]} />
+            <meshStandardMaterial color="#242a32" />
+          </mesh>
+        </group>
+        <mesh position={[0, 0.8, 0]} scale={[0.3, 0.28, 0.26]}>
+          <sphereGeometry args={[1, 18, 14]} />
           <meshStandardMaterial color={shirt} roughness={0.85} />
         </mesh>
-        <mesh position={[0, 1.42, 0]} scale={[1, 0.97, 0.96]}>
-          <sphereGeometry args={[0.23, 18, 14]} />
+        <mesh position={[0, 1.13, 0]}>
+          <cylinderGeometry args={[0.07, 0.085, 0.1, 12]} />
+          <meshStandardMaterial color="#d99b6c" roughness={0.68} />
+        </mesh>
+        <mesh position={[0, 1.34, 0]} scale={[1, 0.97, 0.96]}>
+          <sphereGeometry args={[0.22, 18, 14]} />
           <meshStandardMaterial color="#d99b6c" roughness={0.65} />
         </mesh>
-        <mesh position={[0, 1.5, -0.02]} scale={[1.02, 0.7, 1.02]}>
-          <sphereGeometry args={[0.235, 16, 12]} />
+        <mesh position={[0, 1.4, -0.02]} scale={[1.02, 0.72, 1.02]}>
+          <sphereGeometry args={[0.225, 16, 12]} />
           <meshStandardMaterial color={i % 2 === 0 ? "#241a15" : "#3a2a1e"} roughness={0.9} />
         </mesh>
-        {[-0.08, 0.08].map((ex) => (
-          <group key={ex} position={[ex, 1.44, 0.19]}>
+        {[-0.075, 0.075].map((ex) => (
+          <group key={ex} position={[ex, 1.35, 0.175]}>
             <mesh>
-              <sphereGeometry args={[0.052, 12, 10]} />
+              <sphereGeometry args={[0.05, 12, 10]} />
               <meshStandardMaterial color="#fbf7f2" />
             </mesh>
-            <mesh position={[0, 0, 0.035]}>
-              <sphereGeometry args={[0.026, 10, 8]} />
+            <mesh position={[0, 0, 0.032]}>
+              <sphereGeometry args={[0.025, 10, 8]} />
               <meshStandardMaterial color="#2a1f1a" />
             </mesh>
           </group>
         ))}
-        <mesh position={[0, 1.33, 0.2]}>
-          <boxGeometry args={[0.07, 0.02, 0.02]} />
+        <mesh position={[0, 1.25, 0.185]}>
+          <boxGeometry args={[0.06, 0.018, 0.018]} />
           <meshStandardMaterial color="#7d3b32" />
-        </mesh>
-        <mesh position={[-0.12, 0.55, 0]} rotation={[step, 0, 0]}>
-          <capsuleGeometry args={[0.07, 0.24, 5, 10]} />
-          <meshStandardMaterial color="#3a4652" />
-        </mesh>
-        <mesh position={[0.12, 0.55, 0]} rotation={[-step, 0, 0]}>
-          <capsuleGeometry args={[0.07, 0.24, 5, 10]} />
-          <meshStandardMaterial color="#3a4652" />
         </mesh>
       </group>
     );

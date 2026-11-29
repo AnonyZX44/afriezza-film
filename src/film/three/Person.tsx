@@ -16,6 +16,7 @@ type PersonProps = {
   phase?: number;
   speaking?: boolean;
   chubby?: number;
+  headTurn?: number;
 };
 
 export const Person: React.FC<PersonProps> = ({
@@ -31,6 +32,7 @@ export const Person: React.FC<PersonProps> = ({
   phase = 0,
   speaking = false,
   chubby = 1,
+  headTurn = 0,
 }) => {
   const frame = useCurrentFrame();
   const t = frame * speed + phase;
@@ -40,142 +42,170 @@ export const Person: React.FC<PersonProps> = ({
   const giving = pose === "give";
   const angry = pose === "angry";
 
-  const swing = walking ? Math.sin(t) * 0.55 : 0;
-  const bob = walking ? Math.abs(Math.sin(t)) * 0.035 : Math.sin(t * 0.6) * 0.012;
-  const armL = giving ? -1.75 : angry ? -0.75 + Math.sin(t * 5) * 0.12 : -swing * 0.8 - 0.12;
-  const armR = giving ? -0.2 : angry ? -0.75 - Math.sin(t * 5) * 0.12 : swing * 0.8 + 0.12;
-  const legL = sitting ? 1.45 : swing * 0.6;
-  const legR = sitting ? 1.45 : -swing * 0.6;
+  const swing = walking ? Math.sin(t) * 0.5 : 0;
+  const breathe = Math.sin(t * 0.8) * 0.012;
+  const sway = walking ? 0 : Math.sin(t * 0.5) * 0.02;
+  const armL = giving ? -1.65 : angry ? -0.7 + Math.sin(t * 5) * 0.1 : -swing * 0.75 - 0.1 + sway;
+  const armR = giving ? -0.25 : angry ? -0.7 - Math.sin(t * 5) * 0.1 : swing * 0.75 + 0.1 - sway;
+  const legL = sitting ? 1.35 : swing * 0.55;
+  const legR = sitting ? 1.35 : -swing * 0.55;
 
-  const blink = frame % 96 < 5;
-  const talk = speaking ? 0.35 + Math.abs(Math.sin(frame * 0.55)) * 0.85 : 0.3;
-  const brow = angry ? -0.28 : speaking ? -0.06 : 0.02;
-  const headNod = speaking ? Math.sin(frame * 0.35) * 0.035 : 0;
+  const blink = frame % 104 < 5;
+  const talk = speaking ? 0.35 + Math.abs(Math.sin(frame * 0.5)) * 0.9 : 0.28;
+  const brow = angry ? -0.3 : speaking ? -0.07 : 0.03;
+  const nod = speaking ? Math.sin(frame * 0.32) * 0.03 : 0;
+  const turn = headTurn + (speaking ? Math.sin(frame * 0.22) * 0.09 : Math.sin(frame * 0.08) * 0.05);
 
-  const belly = 0.34 * chubby;
+  const hipY = sitting ? 0.36 : 0.58;
+  const bodyScale = chubby;
 
   return (
-    <group position={[position[0], position[1] + (sitting ? -0.3 : bob), position[2]]} rotation={[0, rotation, 0]} scale={scale}>
-      <mesh position={[0, 1.72 + headNod, 0]} scale={[1, 0.97, 0.96]}>
-        <sphereGeometry args={[0.3, 22, 18]} />
-        <meshStandardMaterial color={skin} roughness={0.62} />
+    <group position={[position[0], position[1], position[2]]} rotation={[0, rotation, 0]} scale={scale}>
+      <mesh position={[0, 0.012, 0.04]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[sitting ? 0.42 : 0.5, 24]} />
+        <meshBasicMaterial color="#000000" transparent opacity={0.16} />
       </mesh>
-
-      <mesh position={[-0.29, 1.72, 0]} scale={[0.6, 1, 1]}>
-        <sphereGeometry args={[0.07, 12, 10]} />
-        <meshStandardMaterial color={skin} roughness={0.62} />
-      </mesh>
-      <mesh position={[0.29, 1.72, 0]} scale={[0.6, 1, 1]}>
-        <sphereGeometry args={[0.07, 12, 10]} />
-        <meshStandardMaterial color={skin} roughness={0.62} />
-      </mesh>
-
-      <mesh position={[0, 1.82 + headNod, -0.03]} scale={[1.03, 0.72, 1.03]}>
-        <sphereGeometry args={[0.305, 22, 16]} />
-        <meshStandardMaterial color={hair} roughness={0.88} />
-      </mesh>
-      <mesh position={[0, 1.86 + headNod, 0.16]} rotation={[0.3, 0, 0]}>
-        <boxGeometry args={[0.34, 0.1, 0.14]} />
-        <meshStandardMaterial color={hair} roughness={0.88} />
-      </mesh>
-
-      {[-0.105, 0.105].map((x) => (
-        <group key={x} position={[x, 1.745 + headNod, 0.235]}>
-          <mesh scale={[1, blink ? 0.12 : 1, 1]}>
-            <sphereGeometry args={[0.072, 14, 12]} />
-            <meshStandardMaterial color="#fbf7f2" roughness={0.35} />
+      <group position={[0, hipY, 0]}>
+        <group rotation={[legL, 0, 0]}>
+          <mesh position={[0, -0.245, 0]}>
+            <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
+            <meshStandardMaterial color={pants} roughness={0.88} />
           </mesh>
-          <mesh position={[0, 0, 0.045]} scale={[1, blink ? 0.12 : 1, 1]}>
-            <sphereGeometry args={[0.037, 12, 10]} />
-            <meshStandardMaterial color="#2a1f1a" roughness={0.3} />
-          </mesh>
-          <mesh position={[0, 0.012, 0.062]} scale={[1, blink ? 0.12 : 1, 1]}>
-            <sphereGeometry args={[0.013, 8, 8]} />
-            <meshBasicMaterial color="#ffffff" />
+          <mesh position={[0, -0.535, 0.05]}>
+            <boxGeometry args={[0.16, 0.09, 0.26]} />
+            <meshStandardMaterial color="#242a32" roughness={0.8} />
           </mesh>
         </group>
-      ))}
+        <group position={[0.24 * bodyScale, 0, 0]} rotation={[legR, 0, 0]}>
+          <mesh position={[0, -0.245, 0]}>
+            <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
+            <meshStandardMaterial color={pants} roughness={0.88} />
+          </mesh>
+          <mesh position={[0, -0.535, 0.05]}>
+            <boxGeometry args={[0.16, 0.09, 0.26]} />
+            <meshStandardMaterial color="#242a32" roughness={0.8} />
+          </mesh>
+        </group>
+        <group position={[-0.24 * bodyScale, 0, 0]} rotation={[legR, 0, 0]}>
+          <mesh position={[0, -0.245, 0]}>
+            <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
+            <meshStandardMaterial color={pants} roughness={0.88} />
+          </mesh>
+          <mesh position={[0, -0.535, 0.05]}>
+            <boxGeometry args={[0.16, 0.09, 0.26]} />
+            <meshStandardMaterial color="#242a32" roughness={0.8} />
+          </mesh>
+        </group>
+        <group position={[0.24 * bodyScale, 0, 0]} rotation={[legL, 0, 0]}>
+          <mesh position={[0, -0.245, 0]}>
+            <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
+            <meshStandardMaterial color={pants} roughness={0.88} />
+          </mesh>
+          <mesh position={[0, -0.535, 0.05]}>
+            <boxGeometry args={[0.16, 0.09, 0.26]} />
+            <meshStandardMaterial color="#242a32" roughness={0.8} />
+          </mesh>
+        </group>
+      </group>
 
-      {[-0.105, 0.105].map((x) => (
-        <mesh key={`b${x}`} position={[x, 1.845 + headNod, 0.225]} rotation={[0, 0, brow * (x > 0 ? -1 : 1)]}>
-          <boxGeometry args={[0.1, 0.022, 0.02]} />
-          <meshStandardMaterial color={hair} />
-        </mesh>
-      ))}
-
-      <mesh position={[0, 1.675 + headNod, 0.27]}>
-        <sphereGeometry args={[0.032, 10, 8]} />
-        <meshStandardMaterial color="#c98560" roughness={0.7} />
-      </mesh>
-
-      <mesh position={[0, 1.585 + headNod, 0.255]} scale={[1, talk, 1]}>
-        <boxGeometry args={[0.11, 0.05, 0.03]} />
-        <meshStandardMaterial color="#7d3b32" roughness={0.55} />
-      </mesh>
-
-      {[-0.175, 0.175].map((x) => (
-        <mesh key={`c${x}`} position={[x, 1.645 + headNod, 0.2]} scale={[1, 0.7, 0.5]}>
-          <sphereGeometry args={[0.06, 12, 10]} />
-          <meshStandardMaterial color="#e08a7a" transparent opacity={0.45} />
-        </mesh>
-      ))}
-
-      <mesh position={[0, 1.46, 0]}>
-        <cylinderGeometry args={[0.085, 0.1, 0.09, 12]} />
-        <meshStandardMaterial color={skin} roughness={0.7} />
-      </mesh>
-
-      <mesh position={[0, 1.1, 0]} scale={[belly * 1.05, 1, belly * 0.92]}>
+      <mesh position={[0, 0.9 + breathe, 0]} scale={[0.37 * bodyScale, 0.35 * bodyScale, 0.31 * bodyScale]}>
         <sphereGeometry args={[1, 22, 18]} />
         <meshStandardMaterial color={shirt} roughness={0.82} />
       </mesh>
 
-      <mesh position={[0, 0.83, 0.02]} scale={[belly * 1.02, 0.62, belly * 0.95]}>
+      <mesh position={[0, 0.72 + breathe, 0.03]} scale={[0.34 * bodyScale, 0.26 * bodyScale, 0.29 * bodyScale]}>
         <sphereGeometry args={[1, 20, 16]} />
         <meshStandardMaterial color={shirt} roughness={0.82} />
       </mesh>
 
-      <group position={[-belly * 0.95, 1.24, 0]} rotation={[0, 0, armL]}>
-        <mesh position={[0, -0.18, 0]}>
-          <capsuleGeometry args={[0.075, 0.26, 6, 12]} />
+      <mesh position={[0, 1.27, 0]}>
+        <cylinderGeometry args={[0.088, 0.105, 0.14, 14]} />
+        <meshStandardMaterial color={skin} roughness={0.68} />
+      </mesh>
+
+      <group position={[0, 1.34, 0]} rotation={[0, turn, 0]}>
+        <mesh position={[0, 0.31 + nod, 0]} scale={[1, 0.98, 0.97]}>
+          <sphereGeometry args={[0.3, 24, 20]} />
+          <meshStandardMaterial color={skin} roughness={0.6} />
+        </mesh>
+
+        <mesh position={[0, 0.26 + nod, -0.02]} scale={[1.03, 0.74, 1.03]}>
+          <sphereGeometry args={[0.305, 22, 16]} />
+          <meshStandardMaterial color={hair} roughness={0.88} />
+        </mesh>
+        <mesh position={[0, 0.31 + nod, 0.155]} rotation={[0.32, 0, 0]}>
+          <boxGeometry args={[0.3, 0.1, 0.13]} />
+          <meshStandardMaterial color={hair} roughness={0.88} />
+        </mesh>
+
+        {[-0.265, 0.265].map((x) => (
+          <mesh key={x} position={[x, 0.31 + nod, 0]} scale={[0.55, 1, 1]}>
+            <sphereGeometry args={[0.062, 12, 10]} />
+            <meshStandardMaterial color={skin} roughness={0.6} />
+          </mesh>
+        ))}
+
+        {[-0.098, 0.098].map((x) => (
+          <group key={x} position={[x, 0.34 + nod, 0.222]}>
+            <mesh scale={[1, blink ? 0.1 : 1, 1]}>
+              <sphereGeometry args={[0.075, 16, 12]} />
+              <meshStandardMaterial color="#fbf7f2" roughness={0.32} />
+            </mesh>
+            <mesh position={[0, 0, 0.041]} scale={[1, blink ? 0.1 : 1, 1]}>
+              <sphereGeometry args={[0.038, 12, 10]} />
+              <meshStandardMaterial color="#2a1f1a" roughness={0.3} />
+            </mesh>
+            <mesh position={[0, 0.011, 0.058]} scale={[1, blink ? 0.1 : 1, 1]}>
+              <sphereGeometry args={[0.012, 8, 8]} />
+              <meshBasicMaterial color="#ffffff" />
+            </mesh>
+          </group>
+        ))}
+
+        {[-0.098, 0.098].map((x) => (
+          <mesh key={`b${x}`} position={[x, 0.432 + nod, 0.203]} rotation={[0, 0, brow * (x > 0 ? -1 : 1)]}>
+            <boxGeometry args={[0.092, 0.02, 0.018]} />
+            <meshStandardMaterial color={hair} />
+          </mesh>
+        ))}
+
+        <mesh position={[0, 0.29 + nod, 0.245]}>
+          <sphereGeometry args={[0.03, 10, 8]} />
+          <meshStandardMaterial color="#c98560" roughness={0.7} />
+        </mesh>
+
+        <mesh position={[0, 0.215 + nod, 0.235]} scale={[1, talk, 1]}>
+          <boxGeometry args={[0.1, 0.045, 0.028]} />
+          <meshStandardMaterial color="#7d3b32" roughness={0.55} />
+        </mesh>
+
+        {[-0.165, 0.165].map((x) => (
+          <mesh key={`c${x}`} position={[x, 0.27 + nod, 0.185]} scale={[1, 0.68, 0.45]}>
+            <sphereGeometry args={[0.055, 12, 10]} />
+            <meshStandardMaterial color="#e08a7a" transparent opacity={0.4} />
+          </mesh>
+        ))}
+      </group>
+
+      <group position={[-0.34 * bodyScale, 1.16, 0]} rotation={[0, 0, armL]}>
+        <mesh position={[0, -0.17, 0]}>
+          <capsuleGeometry args={[0.078, 0.24, 6, 12]} />
           <meshStandardMaterial color={shirt} roughness={0.82} />
         </mesh>
-        <mesh position={[0, -0.38, 0]}>
-          <sphereGeometry args={[0.078, 12, 10]} />
-          <meshStandardMaterial color={skin} roughness={0.65} />
+        <mesh position={[0, -0.36, 0]}>
+          <sphereGeometry args={[0.08, 12, 10]} />
+          <meshStandardMaterial color={skin} roughness={0.64} />
         </mesh>
       </group>
 
-      <group position={[belly * 0.95, 1.24, 0]} rotation={[0, 0, armR]}>
-        <mesh position={[0, -0.18, 0]}>
-          <capsuleGeometry args={[0.075, 0.26, 6, 12]} />
+      <group position={[0.34 * bodyScale, 1.16, 0]} rotation={[0, 0, armR]}>
+        <mesh position={[0, -0.17, 0]}>
+          <capsuleGeometry args={[0.078, 0.24, 6, 12]} />
           <meshStandardMaterial color={shirt} roughness={0.82} />
         </mesh>
-        <mesh position={[0, -0.38, 0]}>
-          <sphereGeometry args={[0.078, 12, 10]} />
-          <meshStandardMaterial color={skin} roughness={0.65} />
-        </mesh>
-      </group>
-
-      <group position={[-0.12, 0.62, 0]} rotation={[legL, 0, 0]}>
-        <mesh position={[0, -0.22, 0]}>
-          <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
-          <meshStandardMaterial color={pants} roughness={0.88} />
-        </mesh>
-        <mesh position={[0, -0.44, 0.05]}>
-          <boxGeometry args={[0.14, 0.08, 0.24]} />
-          <meshStandardMaterial color="#242a32" roughness={0.8} />
-        </mesh>
-      </group>
-
-      <group position={[0.12, 0.62, 0]} rotation={[legR, 0, 0]}>
-        <mesh position={[0, -0.22, 0]}>
-          <capsuleGeometry args={[0.088, 0.3, 6, 12]} />
-          <meshStandardMaterial color={pants} roughness={0.88} />
-        </mesh>
-        <mesh position={[0, -0.44, 0.05]}>
-          <boxGeometry args={[0.14, 0.08, 0.24]} />
-          <meshStandardMaterial color="#242a32" roughness={0.8} />
+        <mesh position={[0, -0.36, 0]}>
+          <sphereGeometry args={[0.08, 12, 10]} />
+          <meshStandardMaterial color={skin} roughness={0.64} />
         </mesh>
       </group>
     </group>
