@@ -1,0 +1,558 @@
+{
+  "title": "Afriezza: Dari Kolong Jembatan",
+  "fps": 30,
+  "durationMs": 236878,
+  "scenes": [
+    {
+      "index": 1,
+      "lines": [
+        {
+          "id": "s1n1",
+          "speaker": "narator",
+          "text": "Jakarta, pukul sebelas malam. Hujan turun deras di kolong jembatan, dan di sanalah Afriezza tinggal.",
+          "file": "film/audio/s1n1.mp3",
+          "startMs": 0,
+          "endMs": 6687,
+          "durationMs": 6687
+        },
+        {
+          "id": "s1n2",
+          "speaker": "narator",
+          "text": "Dua puluh tiga tahun. Tidak ada rumah, tidak ada kerja tetap, cuma satu hal yang tidak pernah dia lepas.",
+          "file": "film/audio/s1n2.mp3",
+          "startMs": 7037,
+          "endMs": 13260,
+          "durationMs": 6223
+        },
+        {
+          "id": "s1n3",
+          "speaker": "narator",
+          "text": "Di kota ini, orang lewat tanpa melihat. Afriezza sudah terbiasa.",
+          "file": "film/audio/s1n3.mp3",
+          "startMs": 13610,
+          "endMs": 17790,
+          "durationMs": 4180
+        },
+        {
+          "id": "s1a1",
+          "speaker": "afriezza",
+          "text": "Hari ini aku makan dari sisa orang. Besok, aku yang kasih orang makan.",
+          "file": "film/audio/s1a1.mp3",
+          "startMs": 18140,
+          "endMs": 21902,
+          "durationMs": 3762
+        }
+      ],
+      "startMs": 0,
+      "endMs": 23702
+    },
+    {
+      "index": 2,
+      "lines": [
+        {
+          "id": "s2n1",
+          "speaker": "narator",
+          "text": "Pagi berikutnya, warung Bu Sari jadi tempat pertama yang buka.",
+          "file": "film/audio/s2n1.mp3",
+          "startMs": 22252,
+          "endMs": 26153,
+          "durationMs": 3901
+        },
+        {
+          "id": "s2n2",
+          "speaker": "narator",
+          "text": "Bu Sari sudah berjualan dua puluh tahun. Dia tahu mana orang yang cuma butuh makan, dan mana yang butuh kesempatan.",
+          "file": "film/audio/s2n2.mp3",
+          "startMs": 26503,
+          "endMs": 33423,
+          "durationMs": 6920
+        },
+        {
+          "id": "s2s1",
+          "speaker": "sari",
+          "text": "Nih, nasi bungkus. Nggak usah bayar. Kamu udah dua hari nggak makan, kan?",
+          "file": "film/audio/s2s1.mp3",
+          "startMs": 33773,
+          "endMs": 38603,
+          "durationMs": 4830
+        },
+        {
+          "id": "s2a1",
+          "speaker": "afriezza",
+          "text": "Bu, aku nggak bisa terus-terusan dikasih.",
+          "file": "film/audio/s2a1.mp3",
+          "startMs": 38953,
+          "endMs": 41136,
+          "durationMs": 2183
+        },
+        {
+          "id": "s2s2",
+          "speaker": "sari",
+          "text": "Terus kamu mau ngapain?",
+          "file": "film/audio/s2s2.mp3",
+          "startMs": 41486,
+          "endMs": 43019,
+          "durationMs": 1533
+        },
+        {
+          "id": "s2a2",
+          "speaker": "afriezza",
+          "text": "Aku mau jualan. Kasih aku sepuluh bungkus, aku jual, hasilnya kita bagi.",
+          "file": "film/audio/s2a2.mp3",
+          "startMs": 43369,
+          "endMs": 47967,
+          "durationMs": 4598
+        },
+        {
+          "id": "s2s3",
+          "speaker": "sari",
+          "text": "Berani kamu?",
+          "file": "film/audio/s2s3.mp3",
+          "startMs": 48317,
+          "endMs": 49385,
+          "durationMs": 1068
+        },
+        {
+          "id": "s2a3",
+          "speaker": "afriezza",
+          "text": "Daripada nunggu, mending jalan.",
+          "file": "film/audio/s2a3.mp3",
+          "startMs": 49735,
+          "endMs": 51453,
+          "durationMs": 1718
+        }
+      ],
+      "startMs": 22252,
+      "endMs": 53253
+    },
+    {
+      "index": 3,
+      "lines": [
+        {
+          "id": "s3n1",
+          "speaker": "narator",
+          "text": "Terminal jam lima pagi. Afriezza berdiri di antara sopir yang belum sarapan.",
+          "file": "film/audio/s3n1.mp3",
+          "startMs": 51803,
+          "endMs": 56447,
+          "durationMs": 4644
+        },
+        {
+          "id": "s3a1",
+          "speaker": "afriezza",
+          "text": "Bang, nasi bungkus. Masih anget. Sepuluh ribu.",
+          "file": "film/audio/s3a1.mp3",
+          "startMs": 56797,
+          "endMs": 59444,
+          "durationMs": 2647
+        },
+        {
+          "id": "s3d1",
+          "speaker": "darto",
+          "text": "Sepuluh ribu? Warung sebelah cuma delapan.",
+          "file": "film/audio/s3d1.mp3",
+          "startMs": 59794,
+          "endMs": 62488,
+          "durationMs": 2694
+        },
+        {
+          "id": "s3a2",
+          "speaker": "afriezza",
+          "text": "Warung sebelah nggak anterin ke pintu angkot, Bang.",
+          "file": "film/audio/s3a2.mp3",
+          "startMs": 62838,
+          "endMs": 65206,
+          "durationMs": 2368
+        },
+        {
+          "id": "s3d2",
+          "speaker": "darto",
+          "text": "Ha! Pinter juga kamu. Kasih dua.",
+          "file": "film/audio/s3d2.mp3",
+          "startMs": 65556,
+          "endMs": 67924,
+          "durationMs": 2368
+        },
+        {
+          "id": "s3d3",
+          "speaker": "darto",
+          "text": "Besok bawa dua puluh. Anak buah gue pada nanya.",
+          "file": "film/audio/s3d3.mp3",
+          "startMs": 68274,
+          "endMs": 71339,
+          "durationMs": 3065
+        },
+        {
+          "id": "s3n2",
+          "speaker": "narator",
+          "text": "Hari itu, sepuluh bungkus habis sebelum matahari terbit.",
+          "file": "film/audio/s3n2.mp3",
+          "startMs": 71689,
+          "endMs": 75218,
+          "durationMs": 3529
+        },
+        {
+          "id": "s3n3",
+          "speaker": "narator",
+          "text": "Tiga bulan dia berjalan rute yang sama. Nama Afriezza mulai dikenal di terminal.",
+          "file": "film/audio/s3n3.mp3",
+          "startMs": 75568,
+          "endMs": 80769,
+          "durationMs": 5201
+        }
+      ],
+      "startMs": 51803,
+      "endMs": 82569
+    },
+    {
+      "index": 4,
+      "lines": [
+        {
+          "id": "s4n1",
+          "speaker": "narator",
+          "text": "Tapi jalan orang kecil tidak pernah mulus.",
+          "file": "film/audio/s4n1.mp3",
+          "startMs": 81119,
+          "endMs": 83487,
+          "durationMs": 2368
+        },
+        {
+          "id": "s4p1",
+          "speaker": "preman",
+          "text": "Jualan di sini harus izin. Setoran lima puluh ribu sehari.",
+          "file": "film/audio/s4p1.mp3",
+          "startMs": 83837,
+          "endMs": 87413,
+          "durationMs": 3576
+        },
+        {
+          "id": "s4a1",
+          "speaker": "afriezza",
+          "text": "Bang, aku baru mulai. Belum ada untung.",
+          "file": "film/audio/s4a1.mp3",
+          "startMs": 87763,
+          "endMs": 89946,
+          "durationMs": 2183
+        },
+        {
+          "id": "s4p2",
+          "speaker": "preman",
+          "text": "Itu bukan urusan gue.",
+          "file": "film/audio/s4p2.mp3",
+          "startMs": 90296,
+          "endMs": 91736,
+          "durationMs": 1440
+        },
+        {
+          "id": "s4n2",
+          "speaker": "narator",
+          "text": "Gerobak itu dibalik. Nasi berserakan. Modal tiga hari hilang dalam sepuluh detik.",
+          "file": "film/audio/s4n2.mp3",
+          "startMs": 92086,
+          "endMs": 97287,
+          "durationMs": 5201
+        },
+        {
+          "id": "s4a2",
+          "speaker": "afriezza",
+          "text": "Aku boleh kehilangan dagangan. Tapi nggak sama alasan aku mulai.",
+          "file": "film/audio/s4a2.mp3",
+          "startMs": 97637,
+          "endMs": 101027,
+          "durationMs": 3390
+        },
+        {
+          "id": "s4n3",
+          "speaker": "narator",
+          "text": "Malam itu dia tidur tanpa makan. Tapi paginya, dia bangun lebih awal dari biasanya.",
+          "file": "film/audio/s4n3.mp3",
+          "startMs": 101377,
+          "endMs": 106346,
+          "durationMs": 4969
+        }
+      ],
+      "startMs": 81119,
+      "endMs": 108146
+    },
+    {
+      "index": 5,
+      "lines": [
+        {
+          "id": "s5n1",
+          "speaker": "narator",
+          "text": "Malamnya, Afriezza duduk di trotoar, memungut bungkus yang selamat.",
+          "file": "film/audio/s5n1.mp3",
+          "startMs": 106696,
+          "endMs": 110829,
+          "durationMs": 4133
+        },
+        {
+          "id": "s5r1",
+          "speaker": "roy",
+          "text": "Saya lihat kejadian pagi. Kamu nggak nangis, nggak ngelawan. Kenapa?",
+          "file": "film/audio/s5r1.mp3",
+          "startMs": 111179,
+          "endMs": 115498,
+          "durationMs": 4319
+        },
+        {
+          "id": "s5a1",
+          "speaker": "afriezza",
+          "text": "Karena kalau aku ngelawan, aku mati. Kalau aku diem, aku masih bisa bangun besok.",
+          "file": "film/audio/s5a1.mp3",
+          "startMs": 115848,
+          "endMs": 119842,
+          "durationMs": 3994
+        },
+        {
+          "id": "s5r2",
+          "speaker": "roy",
+          "text": "Jualan di area saya. Jam sepuluh malam sampai subuh. Pekerja shift butuh makan, nggak ada yang jual.",
+          "file": "film/audio/s5r2.mp3",
+          "startMs": 120192,
+          "endMs": 126461,
+          "durationMs": 6269
+        },
+        {
+          "id": "s5a2",
+          "speaker": "afriezza",
+          "text": "Bang Roy, aku nggak akan lupa ini.",
+          "file": "film/audio/s5a2.mp3",
+          "startMs": 126811,
+          "endMs": 128901,
+          "durationMs": 2090
+        },
+        {
+          "id": "s5r3",
+          "speaker": "roy",
+          "text": "Jangan kasih diskon buat saya. Saya bayar seperti yang lain.",
+          "file": "film/audio/s5r3.mp3",
+          "startMs": 129251,
+          "endMs": 132455,
+          "durationMs": 3204
+        },
+        {
+          "id": "s5n2",
+          "speaker": "narator",
+          "text": "Dalam sebulan, gerobak malamnya jadi tempat paling ramai di jalan itu.",
+          "file": "film/audio/s5n2.mp3",
+          "startMs": 132805,
+          "endMs": 136985,
+          "durationMs": 4180
+        },
+        {
+          "id": "s5n3",
+          "speaker": "narator",
+          "text": "Dari satu gerobak jadi dua. Dari dua jadi empat. Semuanya dari uang yang dia sisihkan sendiri.",
+          "file": "film/audio/s5n3.mp3",
+          "startMs": 137335,
+          "endMs": 142768,
+          "durationMs": 5433
+        }
+      ],
+      "startMs": 106696,
+      "endMs": 144568
+    },
+    {
+      "index": 6,
+      "lines": [
+        {
+          "id": "s6n1",
+          "speaker": "narator",
+          "text": "Dua tahun kemudian, gerobak itu jadi kios. Kios jadi tiga. Tiga jadi tujuh.",
+          "file": "film/audio/s6n1.mp3",
+          "startMs": 143118,
+          "endMs": 148830,
+          "durationMs": 5712
+        },
+        {
+          "id": "s6n2",
+          "speaker": "narator",
+          "text": "Pendapatan naik empat kali lipat dalam setahun. Bu Linda datang bukan karena kasihan.",
+          "file": "film/audio/s6n2.mp3",
+          "startMs": 149180,
+          "endMs": 154428,
+          "durationMs": 5248
+        },
+        {
+          "id": "s6l1",
+          "speaker": "linda",
+          "text": "Saya sudah lihat angka kamu. Margin kecil, tapi putarannya cepat, dan pelanggan balik.",
+          "file": "film/audio/s6l1.mp3",
+          "startMs": 154778,
+          "endMs": 160072,
+          "durationMs": 5294
+        },
+        {
+          "id": "s6a1",
+          "speaker": "afriezza",
+          "text": "Saya bukan jualan makanan. Saya jualan waktu orang. Mereka nggak punya waktu masak.",
+          "file": "film/audio/s6a1.mp3",
+          "startMs": 160422,
+          "endMs": 165112,
+          "durationMs": 4690
+        },
+        {
+          "id": "s6l2",
+          "speaker": "linda",
+          "text": "Saya masuk. Tapi saya mau lima puluh persen.",
+          "file": "film/audio/s6l2.mp3",
+          "startMs": 165462,
+          "endMs": 168248,
+          "durationMs": 2786
+        },
+        {
+          "id": "s6a2",
+          "speaker": "afriezza",
+          "text": "Dua puluh. Dan nama brand tetap nama saya.",
+          "file": "film/audio/s6a2.mp3",
+          "startMs": 168598,
+          "endMs": 170548,
+          "durationMs": 1950
+        },
+        {
+          "id": "s6l3",
+          "speaker": "linda",
+          "text": "Kamu nego keras untuk orang yang kemarin nggak punya apa-apa.",
+          "file": "film/audio/s6l3.mp3",
+          "startMs": 170898,
+          "endMs": 174381,
+          "durationMs": 3483
+        },
+        {
+          "id": "s6a3",
+          "speaker": "afriezza",
+          "text": "Justru karena itu.",
+          "file": "film/audio/s6a3.mp3",
+          "startMs": 174731,
+          "endMs": 175892,
+          "durationMs": 1161
+        },
+        {
+          "id": "s6l4",
+          "speaker": "linda",
+          "text": "Kalau kamu mau, saya bisa bawa kamu ke jaringan restoran saya.",
+          "file": "film/audio/s6l4.mp3",
+          "startMs": 176242,
+          "endMs": 179864,
+          "durationMs": 3622
+        }
+      ],
+      "startMs": 143118,
+      "endMs": 181664
+    },
+    {
+      "index": 7,
+      "lines": [
+        {
+          "id": "s7n1",
+          "speaker": "narator",
+          "text": "Lima tahun kemudian, Afriezza Food punya lima puluh cabang di sembilan kota.",
+          "file": "film/audio/s7n1.mp3",
+          "startMs": 180214,
+          "endMs": 184440,
+          "durationMs": 4226
+        },
+        {
+          "id": "s7n2",
+          "speaker": "narator",
+          "text": "Tapi malam ini, dia kembali ke tempat semuanya dimulai.",
+          "file": "film/audio/s7n2.mp3",
+          "startMs": 184790,
+          "endMs": 188134,
+          "durationMs": 3344
+        },
+        {
+          "id": "s7a1",
+          "speaker": "afriezza",
+          "text": "Bu, ini seratus bungkus. Bagiin ke semua yang di sini.",
+          "file": "film/audio/s7a1.mp3",
+          "startMs": 188484,
+          "endMs": 191410,
+          "durationMs": 2926
+        },
+        {
+          "id": "s7s1",
+          "speaker": "sari",
+          "text": "Kamu masih ingat warung saya.",
+          "file": "film/audio/s7s1.mp3",
+          "startMs": 191760,
+          "endMs": 193618,
+          "durationMs": 1858
+        },
+        {
+          "id": "s7s2",
+          "speaker": "sari",
+          "text": "Dulu kamu cuma anak yang duduk di depan warung saya.",
+          "file": "film/audio/s7s2.mp3",
+          "startMs": 193968,
+          "endMs": 196987,
+          "durationMs": 3019
+        },
+        {
+          "id": "s7a2",
+          "speaker": "afriezza",
+          "text": "Bu, kalau bukan karena sepuluh bungkus itu, saya nggak ada di sini.",
+          "file": "film/audio/s7a2.mp3",
+          "startMs": 197337,
+          "endMs": 200681,
+          "durationMs": 3344
+        },
+        {
+          "id": "s7n3",
+          "speaker": "narator",
+          "text": "Di puncak, dia masih bangun jam empat pagi. Bukan karena terpaksa, tapi karena sudah jadi kebiasaan.",
+          "file": "film/audio/s7n3.mp3",
+          "startMs": 201031,
+          "endMs": 206836,
+          "durationMs": 5805
+        }
+      ],
+      "startMs": 180214,
+      "endMs": 208636
+    },
+    {
+      "index": 8,
+      "lines": [
+        {
+          "id": "s8n1",
+          "speaker": "narator",
+          "text": "Afriezza nggak jadi kaya karena keberuntungan. Dia jadi kaya karena satu kebiasaan: mengubah penolakan jadi rencana.",
+          "file": "film/audio/s8n1.mp3",
+          "startMs": 207186,
+          "endMs": 214291,
+          "durationMs": 7105
+        },
+        {
+          "id": "s8n2",
+          "speaker": "narator",
+          "text": "Orang lain melihat kolong jembatan sebagai akhir. Dia melihatnya sebagai lokasi pertama.",
+          "file": "film/audio/s8n2.mp3",
+          "startMs": 214641,
+          "endMs": 220307,
+          "durationMs": 5666
+        },
+        {
+          "id": "s8n3",
+          "speaker": "narator",
+          "text": "Kalau hari ini kamu nggak punya apa-apa, ingat satu hal. Yang kamu butuhkan bukan modal besar, tapi satu langkah kecil yang kamu ulang setiap hari.",
+          "file": "film/audio/s8n3.mp3",
+          "startMs": 220657,
+          "endMs": 229573,
+          "durationMs": 8916
+        },
+        {
+          "id": "s8n4",
+          "speaker": "narator",
+          "text": "Modal bukan uang. Modal adalah kebiasaan kecil yang tidak kamu hentikan.",
+          "file": "film/audio/s8n4.mp3",
+          "startMs": 229923,
+          "endMs": 235078,
+          "durationMs": 5155
+        }
+      ],
+      "startMs": 207186,
+      "endMs": 236878
+    }
+  ]
+}

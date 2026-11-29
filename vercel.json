@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npx remotion bundle",
+  "outputDirectory": "build",
+  "installCommand": "npm install",
+  "framework": null,
+  "functions": {
+    "api/render.ts": {
+      "maxDuration": 300,
+      "memory": 3009,
+      "includeFiles": "build/**"
+    },
+    "api/progress.ts": {
+      "maxDuration": 60
+    }
+  }
+}

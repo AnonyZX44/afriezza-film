@@ -1,0 +1,42 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: composition id
+        required: true
+        default: Tes
+      frames:
+        description: frame range, contoh 0-89, kosong = semua
+        required: false
+        default: ""
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps --no-audit --no-fund
+
+      - run: npx remotion browser ensure
+
+      - name: render
+        run: |
+          mkdir -p out
+          ARGS=""
+          if [ -n "${{ inputs.frames }}" ]; then ARGS="--frames=${{ inputs.frames }}"; fi
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4" $ARGS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}
+          path: out/*.mp4
+          retention-days: 7
