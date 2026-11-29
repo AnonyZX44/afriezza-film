@@ -28,6 +28,8 @@ const CameraRig: React.FC<{from: [number, number, number]; to: [number, number, 
     from[1] + (to[1] - from[1]) * p,
     from[2] + (to[2] - from[2]) * p
   );
+  camera.position.y += 0.3;
+  camera.position.z += 1.0;
   camera.lookAt(look[0], look[1], look[2]);
   return null;
 };

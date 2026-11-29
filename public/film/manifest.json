@@ -9,7 +9,7 @@
         {
           "id": "s1n1",
           "speaker": "narator",
-          "text": "Jakarta, pukul sebelas malam. Hujan turun deras di kolong jembatan, dan di sanalah Afriezza tinggal.",
+          "text": "Jakarta, pukul enam pagi. Matahari baru naik di atas jembatan, dan di bawahnya Afriezza mulai hari.",
           "file": "film/audio/s1n1.mp3",
           "startMs": 0,
           "endMs": 6687,
@@ -280,7 +280,7 @@
         {
           "id": "s5n1",
           "speaker": "narator",
-          "text": "Malamnya, Afriezza duduk di trotoar, memungut bungkus yang selamat.",
+          "text": "Sore itu, Afriezza duduk di trotoar, memungut bungkus yang selamat.",
           "file": "film/audio/s5n1.mp3",
           "startMs": 106696,
           "endMs": 110829,
@@ -456,7 +456,7 @@
         {
           "id": "s7n2",
           "speaker": "narator",
-          "text": "Tapi malam ini, dia kembali ke tempat semuanya dimulai.",
+          "text": "Tapi hari ini, dia kembali ke tempat semuanya dimulai.",
           "file": "film/audio/s7n2.mp3",
           "startMs": 184790,
           "endMs": 188134,

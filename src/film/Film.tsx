@@ -46,23 +46,32 @@ const TitleCard: React.FC<{title: string}> = ({title}) => {
   const opacity = interpolate(t, [0, 0.6, 3.6, 4.6], [0, 1, 1, 0], {extrapolateRight: "clamp"});
   if (opacity <= 0) return null;
   return (
-    <AbsoluteFill style={{justifyContent: "center", alignItems: "center", opacity}}>
-      <div style={{fontFamily: "sans-serif", fontSize: 26, letterSpacing: 10, color: "#ffd166", marginBottom: 18}}>
-        SEBUAH KISAH NYATA
-      </div>
+    <AbsoluteFill style={{justifyContent: "flex-start", alignItems: "center", paddingTop: 120, opacity}}>
       <div
         style={{
-          fontFamily: "sans-serif",
-          fontSize: 96,
-          fontWeight: 800,
-          color: "#ffffff",
+          padding: "26px 56px 30px",
+          borderRadius: 22,
+          background: "rgba(10,16,26,0.55)",
+          border: "2px solid rgba(255,209,102,0.45)",
           textAlign: "center",
-          textShadow: "0 8px 40px rgba(0,0,0,0.85)",
-          maxWidth: 1500,
-          lineHeight: 1.1,
         }}
       >
-        {title}
+        <div style={{fontFamily: "sans-serif", fontSize: 22, letterSpacing: 9, color: "#ffd166", marginBottom: 12}}>
+          SEBUAH KISAH NYATA
+        </div>
+        <div
+          style={{
+            fontFamily: "sans-serif",
+            fontSize: 74,
+            fontWeight: 800,
+            color: "#ffffff",
+            textAlign: "center",
+            textShadow: "0 6px 28px rgba(0,0,0,0.75)",
+            lineHeight: 1.08,
+          }}
+        >
+          {title}
+        </div>
       </div>
     </AbsoluteFill>
   );

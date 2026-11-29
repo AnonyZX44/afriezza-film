@@ -9,7 +9,7 @@ export const Ground: React.FC<{color?: string; y?: number}> = ({color = "#8d9aa6
 );
 
 export const Road: React.FC<{y?: number}> = ({y = 0.01}) => (
-  <group position={[0, y, 3]}>
+  <group position={[0, y, -4.5]}>
     <mesh rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[60, 5]} />
       <meshStandardMaterial color="#4c5560" roughness={1} />
@@ -92,7 +92,7 @@ export const Car: React.FC<{
   const frame = useCurrentFrame();
   const x = position[0] + frame * speed;
   return (
-    <group position={[x, position[1], position[2]]} rotation={[0, rotation, 0]}>
+    <group position={[x, position[1], position[2] - 7]} rotation={[0, rotation, 0]} scale={0.92}>
       <mesh position={[0, 0.52, 0]}>
         <boxGeometry args={[1.9, 0.55, 0.95]} />
         <meshStandardMaterial color={body} roughness={0.5} metalness={0.15} />
@@ -258,7 +258,7 @@ export const Crowd: React.FC<{
     const shirt = colors[i % colors.length];
     const step = moving ? Math.sin(frame * 0.18 + i * 1.7) * 0.12 : 0;
     items.push(
-      <group key={i} position={[x, 0, Math.cos(i * 1.9) * 0.6]} rotation={[0, dir * 0.3, 0]} scale={0.92 + (i % 3) * 0.06}>
+      <group key={i} position={[x, 0, Math.cos(i * 1.9) * 0.6]} rotation={[0, dir * 0.3, 0]} scale={0.84 + (i % 3) * 0.05}>
         <mesh position={[0, 0.98, 0]} scale={[0.36, 0.34, 0.32]}>
           <sphereGeometry args={[1, 16, 14]} />
           <meshStandardMaterial color={shirt} roughness={0.85} />

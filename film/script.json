@@ -10,67 +10,335 @@
     "preman": "pNInz6obpgDQGcFmaJgB"
   },
   "lines": [
-    { "id": "s1n1", "scene": 1, "speaker": "narator", "text": "Jakarta, pukul sebelas malam. Hujan turun deras di kolong jembatan, dan di sanalah Afriezza tinggal." },
-    { "id": "s1n2", "scene": 1, "speaker": "narator", "text": "Dua puluh tiga tahun. Tidak ada rumah, tidak ada kerja tetap, cuma satu hal yang tidak pernah dia lepas." },
-    { "id": "s1n3", "scene": 1, "speaker": "narator", "text": "Di kota ini, orang lewat tanpa melihat. Afriezza sudah terbiasa." },
-    { "id": "s1a1", "scene": 1, "speaker": "afriezza", "text": "Hari ini aku makan dari sisa orang. Besok, aku yang kasih orang makan." },
-
-    { "id": "s2n1", "scene": 2, "speaker": "narator", "text": "Pagi berikutnya, warung Bu Sari jadi tempat pertama yang buka." },
-    { "id": "s2n2", "scene": 2, "speaker": "narator", "text": "Bu Sari sudah berjualan dua puluh tahun. Dia tahu mana orang yang cuma butuh makan, dan mana yang butuh kesempatan." },
-    { "id": "s2s1", "scene": 2, "speaker": "sari", "text": "Nih, nasi bungkus. Nggak usah bayar. Kamu udah dua hari nggak makan, kan?" },
-    { "id": "s2a1", "scene": 2, "speaker": "afriezza", "text": "Bu, aku nggak bisa terus-terusan dikasih." },
-    { "id": "s2s2", "scene": 2, "speaker": "sari", "text": "Terus kamu mau ngapain?" },
-    { "id": "s2a2", "scene": 2, "speaker": "afriezza", "text": "Aku mau jualan. Kasih aku sepuluh bungkus, aku jual, hasilnya kita bagi." },
-    { "id": "s2s3", "scene": 2, "speaker": "sari", "text": "Berani kamu?" },
-    { "id": "s2a3", "scene": 2, "speaker": "afriezza", "text": "Daripada nunggu, mending jalan." },
-
-    { "id": "s3n1", "scene": 3, "speaker": "narator", "text": "Terminal jam lima pagi. Afriezza berdiri di antara sopir yang belum sarapan." },
-    { "id": "s3a1", "scene": 3, "speaker": "afriezza", "text": "Bang, nasi bungkus. Masih anget. Sepuluh ribu." },
-    { "id": "s3d1", "scene": 3, "speaker": "darto", "text": "Sepuluh ribu? Warung sebelah cuma delapan." },
-    { "id": "s3a2", "scene": 3, "speaker": "afriezza", "text": "Warung sebelah nggak anterin ke pintu angkot, Bang." },
-    { "id": "s3d2", "scene": 3, "speaker": "darto", "text": "Ha! Pinter juga kamu. Kasih dua." },
-    { "id": "s3d3", "scene": 3, "speaker": "darto", "text": "Besok bawa dua puluh. Anak buah gue pada nanya." },
-    { "id": "s3n2", "scene": 3, "speaker": "narator", "text": "Hari itu, sepuluh bungkus habis sebelum matahari terbit." },
-    { "id": "s3n3", "scene": 3, "speaker": "narator", "text": "Tiga bulan dia berjalan rute yang sama. Nama Afriezza mulai dikenal di terminal." },
-
-    { "id": "s4n1", "scene": 4, "speaker": "narator", "text": "Tapi jalan orang kecil tidak pernah mulus." },
-    { "id": "s4p1", "scene": 4, "speaker": "preman", "text": "Jualan di sini harus izin. Setoran lima puluh ribu sehari." },
-    { "id": "s4a1", "scene": 4, "speaker": "afriezza", "text": "Bang, aku baru mulai. Belum ada untung." },
-    { "id": "s4p2", "scene": 4, "speaker": "preman", "text": "Itu bukan urusan gue." },
-    { "id": "s4n2", "scene": 4, "speaker": "narator", "text": "Gerobak itu dibalik. Nasi berserakan. Modal tiga hari hilang dalam sepuluh detik." },
-    { "id": "s4a2", "scene": 4, "speaker": "afriezza", "text": "Aku boleh kehilangan dagangan. Tapi nggak sama alasan aku mulai." },
-    { "id": "s4n3", "scene": 4, "speaker": "narator", "text": "Malam itu dia tidur tanpa makan. Tapi paginya, dia bangun lebih awal dari biasanya." },
-
-    { "id": "s5n1", "scene": 5, "speaker": "narator", "text": "Malamnya, Afriezza duduk di trotoar, memungut bungkus yang selamat." },
-    { "id": "s5r1", "scene": 5, "speaker": "roy", "text": "Saya lihat kejadian pagi. Kamu nggak nangis, nggak ngelawan. Kenapa?" },
-    { "id": "s5a1", "scene": 5, "speaker": "afriezza", "text": "Karena kalau aku ngelawan, aku mati. Kalau aku diem, aku masih bisa bangun besok." },
-    { "id": "s5r2", "scene": 5, "speaker": "roy", "text": "Jualan di area saya. Jam sepuluh malam sampai subuh. Pekerja shift butuh makan, nggak ada yang jual." },
-    { "id": "s5a2", "scene": 5, "speaker": "afriezza", "text": "Bang Roy, aku nggak akan lupa ini." },
-    { "id": "s5r3", "scene": 5, "speaker": "roy", "text": "Jangan kasih diskon buat saya. Saya bayar seperti yang lain." },
-    { "id": "s5n2", "scene": 5, "speaker": "narator", "text": "Dalam sebulan, gerobak malamnya jadi tempat paling ramai di jalan itu." },
-    { "id": "s5n3", "scene": 5, "speaker": "narator", "text": "Dari satu gerobak jadi dua. Dari dua jadi empat. Semuanya dari uang yang dia sisihkan sendiri." },
-
-    { "id": "s6n1", "scene": 6, "speaker": "narator", "text": "Dua tahun kemudian, gerobak itu jadi kios. Kios jadi tiga. Tiga jadi tujuh." },
-    { "id": "s6n2", "scene": 6, "speaker": "narator", "text": "Pendapatan naik empat kali lipat dalam setahun. Bu Linda datang bukan karena kasihan." },
-    { "id": "s6l1", "scene": 6, "speaker": "linda", "text": "Saya sudah lihat angka kamu. Margin kecil, tapi putarannya cepat, dan pelanggan balik." },
-    { "id": "s6a1", "scene": 6, "speaker": "afriezza", "text": "Saya bukan jualan makanan. Saya jualan waktu orang. Mereka nggak punya waktu masak." },
-    { "id": "s6l2", "scene": 6, "speaker": "linda", "text": "Saya masuk. Tapi saya mau lima puluh persen." },
-    { "id": "s6a2", "scene": 6, "speaker": "afriezza", "text": "Dua puluh. Dan nama brand tetap nama saya." },
-    { "id": "s6l3", "scene": 6, "speaker": "linda", "text": "Kamu nego keras untuk orang yang kemarin nggak punya apa-apa." },
-    { "id": "s6a3", "scene": 6, "speaker": "afriezza", "text": "Justru karena itu." },
-    { "id": "s6l4", "scene": 6, "speaker": "linda", "text": "Kalau kamu mau, saya bisa bawa kamu ke jaringan restoran saya." },
-
-    { "id": "s7n1", "scene": 7, "speaker": "narator", "text": "Lima tahun kemudian, Afriezza Food punya lima puluh cabang di sembilan kota." },
-    { "id": "s7n2", "scene": 7, "speaker": "narator", "text": "Tapi malam ini, dia kembali ke tempat semuanya dimulai." },
-    { "id": "s7a1", "scene": 7, "speaker": "afriezza", "text": "Bu, ini seratus bungkus. Bagiin ke semua yang di sini." },
-    { "id": "s7s1", "scene": 7, "speaker": "sari", "text": "Kamu masih ingat warung saya." },
-    { "id": "s7s2", "scene": 7, "speaker": "sari", "text": "Dulu kamu cuma anak yang duduk di depan warung saya." },
-    { "id": "s7a2", "scene": 7, "speaker": "afriezza", "text": "Bu, kalau bukan karena sepuluh bungkus itu, saya nggak ada di sini." },
-    { "id": "s7n3", "scene": 7, "speaker": "narator", "text": "Di puncak, dia masih bangun jam empat pagi. Bukan karena terpaksa, tapi karena sudah jadi kebiasaan." },
-
-    { "id": "s8n1", "scene": 8, "speaker": "narator", "text": "Afriezza nggak jadi kaya karena keberuntungan. Dia jadi kaya karena satu kebiasaan: mengubah penolakan jadi rencana." },
-    { "id": "s8n2", "scene": 8, "speaker": "narator", "text": "Orang lain melihat kolong jembatan sebagai akhir. Dia melihatnya sebagai lokasi pertama." },
-    { "id": "s8n3", "scene": 8, "speaker": "narator", "text": "Kalau hari ini kamu nggak punya apa-apa, ingat satu hal. Yang kamu butuhkan bukan modal besar, tapi satu langkah kecil yang kamu ulang setiap hari." },
-    { "id": "s8n4", "scene": 8, "speaker": "narator", "text": "Modal bukan uang. Modal adalah kebiasaan kecil yang tidak kamu hentikan." }
+    {
+      "id": "s1n1",
+      "scene": 1,
+      "speaker": "narator",
+      "text": "Jakarta, pukul enam pagi. Matahari baru naik di atas jembatan, dan di bawahnya Afriezza mulai hari."
+    },
+    {
+      "id": "s1n2",
+      "scene": 1,
+      "speaker": "narator",
+      "text": "Dua puluh tiga tahun. Tidak ada rumah, tidak ada kerja tetap, cuma satu hal yang tidak pernah dia lepas."
+    },
+    {
+      "id": "s1n3",
+      "scene": 1,
+      "speaker": "narator",
+      "text": "Di kota ini, orang lewat tanpa melihat. Afriezza sudah terbiasa."
+    },
+    {
+      "id": "s1a1",
+      "scene": 1,
+      "speaker": "afriezza",
+      "text": "Hari ini aku makan dari sisa orang. Besok, aku yang kasih orang makan."
+    },
+    {
+      "id": "s2n1",
+      "scene": 2,
+      "speaker": "narator",
+      "text": "Pagi berikutnya, warung Bu Sari jadi tempat pertama yang buka."
+    },
+    {
+      "id": "s2n2",
+      "scene": 2,
+      "speaker": "narator",
+      "text": "Bu Sari sudah berjualan dua puluh tahun. Dia tahu mana orang yang cuma butuh makan, dan mana yang butuh kesempatan."
+    },
+    {
+      "id": "s2s1",
+      "scene": 2,
+      "speaker": "sari",
+      "text": "Nih, nasi bungkus. Nggak usah bayar. Kamu udah dua hari nggak makan, kan?"
+    },
+    {
+      "id": "s2a1",
+      "scene": 2,
+      "speaker": "afriezza",
+      "text": "Bu, aku nggak bisa terus-terusan dikasih."
+    },
+    {
+      "id": "s2s2",
+      "scene": 2,
+      "speaker": "sari",
+      "text": "Terus kamu mau ngapain?"
+    },
+    {
+      "id": "s2a2",
+      "scene": 2,
+      "speaker": "afriezza",
+      "text": "Aku mau jualan. Kasih aku sepuluh bungkus, aku jual, hasilnya kita bagi."
+    },
+    {
+      "id": "s2s3",
+      "scene": 2,
+      "speaker": "sari",
+      "text": "Berani kamu?"
+    },
+    {
+      "id": "s2a3",
+      "scene": 2,
+      "speaker": "afriezza",
+      "text": "Daripada nunggu, mending jalan."
+    },
+    {
+      "id": "s3n1",
+      "scene": 3,
+      "speaker": "narator",
+      "text": "Terminal jam lima pagi. Afriezza berdiri di antara sopir yang belum sarapan."
+    },
+    {
+      "id": "s3a1",
+      "scene": 3,
+      "speaker": "afriezza",
+      "text": "Bang, nasi bungkus. Masih anget. Sepuluh ribu."
+    },
+    {
+      "id": "s3d1",
+      "scene": 3,
+      "speaker": "darto",
+      "text": "Sepuluh ribu? Warung sebelah cuma delapan."
+    },
+    {
+      "id": "s3a2",
+      "scene": 3,
+      "speaker": "afriezza",
+      "text": "Warung sebelah nggak anterin ke pintu angkot, Bang."
+    },
+    {
+      "id": "s3d2",
+      "scene": 3,
+      "speaker": "darto",
+      "text": "Ha! Pinter juga kamu. Kasih dua."
+    },
+    {
+      "id": "s3d3",
+      "scene": 3,
+      "speaker": "darto",
+      "text": "Besok bawa dua puluh. Anak buah gue pada nanya."
+    },
+    {
+      "id": "s3n2",
+      "scene": 3,
+      "speaker": "narator",
+      "text": "Hari itu, sepuluh bungkus habis sebelum matahari terbit."
+    },
+    {
+      "id": "s3n3",
+      "scene": 3,
+      "speaker": "narator",
+      "text": "Tiga bulan dia berjalan rute yang sama. Nama Afriezza mulai dikenal di terminal."
+    },
+    {
+      "id": "s4n1",
+      "scene": 4,
+      "speaker": "narator",
+      "text": "Tapi jalan orang kecil tidak pernah mulus."
+    },
+    {
+      "id": "s4p1",
+      "scene": 4,
+      "speaker": "preman",
+      "text": "Jualan di sini harus izin. Setoran lima puluh ribu sehari."
+    },
+    {
+      "id": "s4a1",
+      "scene": 4,
+      "speaker": "afriezza",
+      "text": "Bang, aku baru mulai. Belum ada untung."
+    },
+    {
+      "id": "s4p2",
+      "scene": 4,
+      "speaker": "preman",
+      "text": "Itu bukan urusan gue."
+    },
+    {
+      "id": "s4n2",
+      "scene": 4,
+      "speaker": "narator",
+      "text": "Gerobak itu dibalik. Nasi berserakan. Modal tiga hari hilang dalam sepuluh detik."
+    },
+    {
+      "id": "s4a2",
+      "scene": 4,
+      "speaker": "afriezza",
+      "text": "Aku boleh kehilangan dagangan. Tapi nggak sama alasan aku mulai."
+    },
+    {
+      "id": "s4n3",
+      "scene": 4,
+      "speaker": "narator",
+      "text": "Malam itu dia tidur tanpa makan. Tapi paginya, dia bangun lebih awal dari biasanya."
+    },
+    {
+      "id": "s5n1",
+      "scene": 5,
+      "speaker": "narator",
+      "text": "Sore itu, Afriezza duduk di trotoar, memungut bungkus yang selamat."
+    },
+    {
+      "id": "s5r1",
+      "scene": 5,
+      "speaker": "roy",
+      "text": "Saya lihat kejadian pagi. Kamu nggak nangis, nggak ngelawan. Kenapa?"
+    },
+    {
+      "id": "s5a1",
+      "scene": 5,
+      "speaker": "afriezza",
+      "text": "Karena kalau aku ngelawan, aku mati. Kalau aku diem, aku masih bisa bangun besok."
+    },
+    {
+      "id": "s5r2",
+      "scene": 5,
+      "speaker": "roy",
+      "text": "Jualan di area saya. Jam sepuluh malam sampai subuh. Pekerja shift butuh makan, nggak ada yang jual."
+    },
+    {
+      "id": "s5a2",
+      "scene": 5,
+      "speaker": "afriezza",
+      "text": "Bang Roy, aku nggak akan lupa ini."
+    },
+    {
+      "id": "s5r3",
+      "scene": 5,
+      "speaker": "roy",
+      "text": "Jangan kasih diskon buat saya. Saya bayar seperti yang lain."
+    },
+    {
+      "id": "s5n2",
+      "scene": 5,
+      "speaker": "narator",
+      "text": "Dalam sebulan, gerobak malamnya jadi tempat paling ramai di jalan itu."
+    },
+    {
+      "id": "s5n3",
+      "scene": 5,
+      "speaker": "narator",
+      "text": "Dari satu gerobak jadi dua. Dari dua jadi empat. Semuanya dari uang yang dia sisihkan sendiri."
+    },
+    {
+      "id": "s6n1",
+      "scene": 6,
+      "speaker": "narator",
+      "text": "Dua tahun kemudian, gerobak itu jadi kios. Kios jadi tiga. Tiga jadi tujuh."
+    },
+    {
+      "id": "s6n2",
+      "scene": 6,
+      "speaker": "narator",
+      "text": "Pendapatan naik empat kali lipat dalam setahun. Bu Linda datang bukan karena kasihan."
+    },
+    {
+      "id": "s6l1",
+      "scene": 6,
+      "speaker": "linda",
+      "text": "Saya sudah lihat angka kamu. Margin kecil, tapi putarannya cepat, dan pelanggan balik."
+    },
+    {
+      "id": "s6a1",
+      "scene": 6,
+      "speaker": "afriezza",
+      "text": "Saya bukan jualan makanan. Saya jualan waktu orang. Mereka nggak punya waktu masak."
+    },
+    {
+      "id": "s6l2",
+      "scene": 6,
+      "speaker": "linda",
+      "text": "Saya masuk. Tapi saya mau lima puluh persen."
+    },
+    {
+      "id": "s6a2",
+      "scene": 6,
+      "speaker": "afriezza",
+      "text": "Dua puluh. Dan nama brand tetap nama saya."
+    },
+    {
+      "id": "s6l3",
+      "scene": 6,
+      "speaker": "linda",
+      "text": "Kamu nego keras untuk orang yang kemarin nggak punya apa-apa."
+    },
+    {
+      "id": "s6a3",
+      "scene": 6,
+      "speaker": "afriezza",
+      "text": "Justru karena itu."
+    },
+    {
+      "id": "s6l4",
+      "scene": 6,
+      "speaker": "linda",
+      "text": "Kalau kamu mau, saya bisa bawa kamu ke jaringan restoran saya."
+    },
+    {
+      "id": "s7n1",
+      "scene": 7,
+      "speaker": "narator",
+      "text": "Lima tahun kemudian, Afriezza Food punya lima puluh cabang di sembilan kota."
+    },
+    {
+      "id": "s7n2",
+      "scene": 7,
+      "speaker": "narator",
+      "text": "Tapi hari ini, dia kembali ke tempat semuanya dimulai."
+    },
+    {
+      "id": "s7a1",
+      "scene": 7,
+      "speaker": "afriezza",
+      "text": "Bu, ini seratus bungkus. Bagiin ke semua yang di sini."
+    },
+    {
+      "id": "s7s1",
+      "scene": 7,
+      "speaker": "sari",
+      "text": "Kamu masih ingat warung saya."
+    },
+    {
+      "id": "s7s2",
+      "scene": 7,
+      "speaker": "sari",
+      "text": "Dulu kamu cuma anak yang duduk di depan warung saya."
+    },
+    {
+      "id": "s7a2",
+      "scene": 7,
+      "speaker": "afriezza",
+      "text": "Bu, kalau bukan karena sepuluh bungkus itu, saya nggak ada di sini."
+    },
+    {
+      "id": "s7n3",
+      "scene": 7,
+      "speaker": "narator",
+      "text": "Di puncak, dia masih bangun jam empat pagi. Bukan karena terpaksa, tapi karena sudah jadi kebiasaan."
+    },
+    {
+      "id": "s8n1",
+      "scene": 8,
+      "speaker": "narator",
+      "text": "Afriezza nggak jadi kaya karena keberuntungan. Dia jadi kaya karena satu kebiasaan: mengubah penolakan jadi rencana."
+    },
+    {
+      "id": "s8n2",
+      "scene": 8,
+      "speaker": "narator",
+      "text": "Orang lain melihat kolong jembatan sebagai akhir. Dia melihatnya sebagai lokasi pertama."
+    },
+    {
+      "id": "s8n3",
+      "scene": 8,
+      "speaker": "narator",
+      "text": "Kalau hari ini kamu nggak punya apa-apa, ingat satu hal. Yang kamu butuhkan bukan modal besar, tapi satu langkah kecil yang kamu ulang setiap hari."
+    },
+    {
+      "id": "s8n4",
+      "scene": 8,
+      "speaker": "narator",
+      "text": "Modal bukan uang. Modal adalah kebiasaan kecil yang tidak kamu hentikan."
+    }
   ]
 }
