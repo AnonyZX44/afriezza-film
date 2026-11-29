@@ -82,6 +82,9 @@ for (const s of sceneList) {
   s.startMs = s.lines[0].startMs;
   s.endMs = s.lines[s.lines.length - 1].endMs + GAP_SCENE;
 }
+for (let i = 0; i < sceneList.length - 1; i++) {
+  sceneList[i].endMs = sceneList[i + 1].startMs;
+}
 
 const manifest = {
   title: script.title,
