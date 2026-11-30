@@ -329,7 +329,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
   if (detail === "mole") p.ell(cx - 24 * u, cy + 9 * u, 2.1 * u, 2.1 * u, "#6b4433");
-  if (detail === "freckles") for (const [dx, dy] of [[-22, 6], [-14, 9], [-26, 12], [22, 6], [14, 9], [26, 12]] as [number, number][]) p.ell(cx + dx * u, cy + dy * u, 1.1 * u, 1.1 * u, "#b97a5a");
+  if (detail === "freckles") for (const [dx, dy] of [[-24, 2], [-17, 5], [-28, 7], [24, 2], [17, 5], [28, 7]] as [number, number][]) p.ell(cx + dx * u, cy + dy * u, 0.9 * u, 0.9 * u, "#bb7f61");
   if (detail === "wrinkle") {
     p.ell(cx + 27 * u, cy + 12 * u, 2.2 * u, 2.2 * u, "#6b4433");
     p.stroke([[cx - 34 * u, cy - 12 * u], [cx - 26 * u, cy - 10 * u]], 1.1 * u, "#c99878");

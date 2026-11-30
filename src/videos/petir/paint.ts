@@ -519,6 +519,37 @@ export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
   }
 });
 
+export const wetDirt = () => ctex("wetDirt", 1024, 1024, (g, r) => {
+  const S = 1024;
+  g.fillStyle = "#5b5247"; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 26; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 90, 300);
+    wrap2(S, S, x, y, rad * 1.4, (xx, yy) => blotch(g, xx, yy, rad, 1.4, r() > 0.5 ? "108,98,84" : "68,61,52", 0.3));
+  }
+  for (let i = 0; i < 40; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 60, 190);
+    wrap2(S, S, x, y, rad * 1.3, (xx, yy) => blotch(g, xx, yy, rad, 1.2, "110,126,146", U(r, 0.06, 0.16)));
+  }
+  for (const cx of [0.3, 0.7]) {
+    const pts: [number, number][] = [];
+    for (let y = -20; y <= S + 20; y += 24) pts.push([cx * S + Math.sin(y * 0.012) * 26 + Math.sin(y * 0.047) * 9, y]);
+    g.strokeStyle = "rgba(52,46,40,0.42)"; g.lineWidth = 46; g.lineCap = "round";
+    g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+    g.strokeStyle = "rgba(126,118,104,0.2)"; g.lineWidth = 12;
+    g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x + 22, y) : g.moveTo(x + 22, y)); g.stroke();
+  }
+  for (let i = 0; i < 1500; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 1.2, 4.4);
+    g.fillStyle = pick(r, ["rgba(150,140,124,0.5)", "rgba(92,84,72,0.55)", "rgba(178,168,150,0.35)"]);
+    g.beginPath(); g.ellipse(x, y, rad, rad * 0.7, U(r, 0, 3), 0, TAU); g.fill();
+  }
+  for (let i = 0; i < 220; i++) {
+    const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 1, 2);
+    g.fillStyle = "rgba(255,250,238,0.35)";
+    g.beginPath(); g.arc(x, y, rad, 0, TAU); g.fill();
+  }
+});
+
 const pebbleCanvas = () => ctex("pebbles", 512, 512, (g, r) => {
   g.clearRect(0, 0, 512, 512);
   for (let i = 0; i < 90; i++) {

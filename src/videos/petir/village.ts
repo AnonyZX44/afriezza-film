@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { Cards, makeChar, makeFx, drawPerson, OUTFITS } from "./sprites";
 import { Pen } from "./toon";
 import { twoTone } from "./shade";
-import { cobble, grassHD, stoneHD, planks, pebbles, roof as roofTex, rep } from "./paint";
+import { grassHD, wetDirt, stoneHD, planks, pebbles, roof as roofTex, rep } from "./paint";
 import { flashAmount } from "./story";
 
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, key = "") => {
@@ -121,6 +121,9 @@ export class Village {
   private warga: THREE.Mesh | null = null;
   private palms: THREE.Mesh[] = [];
   private splashes: THREE.Mesh[] = [];
+  private sRian: THREE.Mesh | null = null;
+  private sNenek: THREE.Mesh | null = null;
+  private sWarga: THREE.Mesh | null = null;
   private skyMat: THREE.MeshBasicMaterial;
   private lastKey = "";
   private t = 0;
@@ -151,9 +154,8 @@ export class Village {
     grit.position.set(2, 0.012, 2);
     this.root.add(grit);
 
-    const roadMap = cobble();
-    rep(roadMap, 4, 38);
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 160), twoTone(new THREE.MeshLambertMaterial({ map: roadMap, color: 0xa9a291 })));
+    const roadMap = rep(wetDirt(), 2, 16);
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 160), twoTone(new THREE.MeshLambertMaterial({ map: roadMap, color: 0xb3aa98 })));
     road.rotation.x = -Math.PI / 2;
     road.position.set(0, 0.02, 0);
     road.receiveShadow = true;
@@ -167,10 +169,9 @@ export class Village {
       this.root.add(pud);
     }
 
-    const wallMap = planks();
-    rep(wallMap, 2, 1);
-    const rRoof = roofTex("#7a3f34");
-    const rRoof2 = roofTex("#8a5a3a");
+    const wallMap = rep(planks(), 4, 3);
+    const rRoof = rep(roofTex("#7a3f34"), 3, 2);
+    const rRoof2 = rep(roofTex("#8a5a3a"), 4, 2);
     const woodDark = twoTone(new THREE.MeshLambertMaterial({ color: 0x4a3428 }));
     const woodMid = twoTone(new THREE.MeshLambertMaterial({ color: 0x6b4a34 }));
     const stoneBase = twoTone(new THREE.MeshLambertMaterial({ map: stoneHD("base", ["#8f8678", "#7f766a", "#9a9184"], "#5f5a52"), color: 0xb0a898 }));
@@ -257,7 +258,7 @@ export class Village {
     this.root.add(fence);
 
     const porch = new THREE.Group();
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.32, 3.6), twoTone(new THREE.MeshLambertMaterial({ map: planks(), color: 0xb08a62 })));
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.32, 3.6), twoTone(new THREE.MeshLambertMaterial({ map: rep(planks(), 6, 2), color: 0xb08a62 })));
     deck.position.set(6.5, 0.16, -2.6);
     deck.receiveShadow = true; deck.castShadow = true;
     porch.add(deck);
@@ -297,6 +298,28 @@ export class Village {
     bulb.position.set(6.5, 2.19, -1.6);
     this.root.add(bulb);
 
+    const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.15, 0.34, 12, 1, true), twoTone(new THREE.MeshLambertMaterial({ color: 0x6f7f88, side: THREE.DoubleSide })));
+    bucket.position.set(3.35, 0.5, -1.1);
+    this.root.add(bucket);
+    const bucketBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 12), twoTone(new THREE.MeshLambertMaterial({ color: 0x5d6b73 })));
+    bucketBase.position.set(3.35, 0.34, -1.1);
+    this.root.add(bucketBase);
+    const broom = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 6), twoTone(new THREE.MeshLambertMaterial({ color: 0x7a5a3a })));
+    broom.position.set(9.7, 1.05, -4.05);
+    broom.rotation.z = 0.16;
+    this.root.add(broom);
+    const bristles = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.36, 7), twoTone(new THREE.MeshLambertMaterial({ color: 0x9a8455 })));
+    bristles.position.set(9.58, 0.5, -4.05);
+    bristles.rotation.z = 0.16;
+    this.root.add(bristles);
+    const stoolSeat = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.07, 0.42), twoTone(new THREE.MeshLambertMaterial({ color: 0x8a6440 })));
+    stoolSeat.position.set(8.7, 0.72, -2.4);
+    this.root.add(stoolSeat);
+    for (const [sx, sz] of [[-0.2, -0.15], [0.2, -0.15], [-0.2, 0.15], [0.2, 0.15]] as [number, number][]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.38, 0.05), twoTone(new THREE.MeshLambertMaterial({ color: 0x6d4c30 })));
+      leg.position.set(8.7 + sx, 0.51, -2.4 + sz);
+      this.root.add(leg);
+    }
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.26, 0.5, 10), twoTone(new THREE.MeshLambertMaterial({ color: 0x9a5f43 })));
     pot.position.set(4.0, 0.58, -1.5);
     this.root.add(pot);
@@ -343,6 +366,29 @@ export class Village {
       this.root.add(m);
       this.splashes.push(m);
     }
+
+    const shadowTex = canvasTex(256, 256, (g) => {
+      const rg = g.createRadialGradient(128, 128, 4, 128, 128, 124);
+      rg.addColorStop(0, "rgba(0,0,0,0.62)");
+      rg.addColorStop(0.5, "rgba(0,0,0,0.34)");
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = rg;
+      g.fillRect(0, 0, 256, 256);
+    }, "shadow");
+    const shadowGeo = new THREE.PlaneGeometry(1, 1);
+    const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+    const mkShadow = (x: number, z: number, w: number, h: number) => {
+      const m = new THREE.Mesh(shadowGeo, shadowMat);
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(x, 0.327, z + 0.06);
+      m.scale.set(w, h, 1);
+      m.layers.set(2);
+      this.root.add(m);
+      return m;
+    };
+    this.sRian = mkShadow(5.05, -1.85, 0.62, 0.4);
+    this.sNenek = mkShadow(6.65, -2.05, 0.9, 0.52);
+    this.sWarga = mkShadow(-10, 3.2, 0.85, 0.5);
 
     const N = 900;
     this.rainBase = new Float32Array(N * 6);
@@ -457,6 +503,10 @@ export class Village {
       this.nenek.rotation.y += -0.2 + Math.sin(t * 1.1) * 0.015;
       this.nenek.rotation.z = Math.sin(t * 0.9 + 2) * 0.01;
     }
+
+    if (this.sRian && this.rian) this.sRian.position.set(this.rian.position.x, 0.327, this.rian.position.z + 0.06);
+    if (this.sNenek && this.nenek) this.sNenek.position.set(this.nenek.position.x, 0.327, this.nenek.position.z + 0.06);
+    if (this.sWarga && this.warga) this.sWarga.position.set(this.warga.position.x, 0.327, this.warga.position.z + 0.06);
 
     for (let i = 0; i < this.splashes.length; i++) {
       const m = this.splashes[i];
