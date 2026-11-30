@@ -6,16 +6,24 @@ on:
       composition:
         description: composition id
         required: true
-        default: Tes
+        default: Petir
       frames:
         description: frame range, contoh 0-89, kosong = semua
         required: false
         default: ""
+      scale:
+        description: output scale, 1 = 1080x1920, 1.3333 = 1440x2560
+        required: false
+        default: "1"
+      concurrency:
+        description: render concurrency
+        required: false
+        default: "4"
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -33,10 +41,11 @@ jobs:
           mkdir -p out
           ARGS=""
           if [ -n "${{ inputs.frames }}" ]; then ARGS="--frames=${{ inputs.frames }}"; fi
-          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4" $ARGS
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4" \
+            --codec=h264 --crf=16 --concurrency=${{ inputs.concurrency }} --scale=${{ inputs.scale }} $ARGS
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.composition }}
           path: out/*.mp4
-          retention-days: 7
+          retention-days: 30

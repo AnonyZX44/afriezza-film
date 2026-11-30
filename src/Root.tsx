@@ -2,6 +2,8 @@ import {Composition} from "remotion";
 import {Tes} from "./Tes";
 import {Eleven, calculateElevenMetadata} from "./Eleven";
 import {Film, calculateFilmMetadata} from "./film/Film";
+import {Petir} from "./videos/petir/Petir";
+import {TOTAL} from "./videos/petir/story";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -28,6 +30,14 @@ export const RemotionRoot: React.FC = () => {
           durationInSeconds: 5,
         }}
         calculateMetadata={calculateElevenMetadata}
+      />
+      <Composition
+        id="Petir"
+        component={Petir}
+        durationInFrames={TOTAL}
+        fps={60}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="Film"
