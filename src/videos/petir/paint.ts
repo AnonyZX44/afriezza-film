@@ -497,16 +497,16 @@ export const roofHD = (col: string, slate = false) => ctex("roofHD" + col, 1024,
  *  Ours had the right hue (#6dad37) but only fine uniform noise (autocorrelation 6 px). */
 export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
   const S = 1024;
-  g.fillStyle = "#73b23d"; g.fillRect(0, 0, S, S);
+  g.fillStyle = "#5d7a42"; g.fillRect(0, 0, S, S);
   for (let i = 0; i < 16; i++) {
     const x = U(r, 0, S), y = U(r, 0, S), rad = U(r, 120, 320), light = r() > 0.5;
-    wrap2(S, S, x, y, rad * 1.4, (xx, yy) => blotch(g, xx, yy, rad, 1.4, light ? "140,198,80" : "92,154,48", 0.35));
+    wrap2(S, S, x, y, rad * 1.4, (xx, yy) => blotch(g, xx, yy, rad, 1.4, light ? "126,158,84" : "66,96,46", 0.35));
   }
   g.lineWidth = 2; g.lineCap = "round"; g.lineJoin = "round";
   for (let i = 0; i < 1400; i++) { // tufts ~90 per m2
     const x = U(r, 0, S), y = U(r, 0, S), h = U(r, 7, 16), lean = U(r, -3, 3), light = r() < 0.4;
     wrap2(S, S, x, y, 20, (xx, yy) => {
-      g.strokeStyle = light ? "rgba(165,218,98,0.35)" : "rgba(78,138,38,0.45)";
+      g.strokeStyle = light ? "rgba(150,178,104,0.32)" : "rgba(62,92,42,0.5)";
       g.beginPath(); g.moveTo(xx - 3 + lean, yy - h); g.lineTo(xx, yy); g.lineTo(xx + 3 + lean, yy - h * 0.8); g.stroke();
     });
   }
@@ -518,6 +518,18 @@ export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
     });
   }
 });
+
+const pebbleCanvas = () => ctex("pebbles", 512, 512, (g, r) => {
+  g.clearRect(0, 0, 512, 512);
+  for (let i = 0; i < 90; i++) {
+    const x = r() * 512, y = r() * 512, rx = 3 + r() * 9, ry = rx * (0.55 + r() * 0.4);
+    g.fillStyle = pick(r, ["#9c9484", "#8a8274", "#b2a894", "#6f6a5e"]);
+    g.beginPath(); g.ellipse(x, y, rx, ry, r() * 3, 0, TAU); g.fill();
+    g.fillStyle = "rgba(255,252,244,0.22)";
+    g.beginPath(); g.ellipse(x - rx * 0.25, y - ry * 0.35, rx * 0.45, ry * 0.3, 0, 0, TAU); g.fill();
+  }
+});
+export const pebbles = () => pebbleCanvas();
 
 /** Plaster / timber / brick facade at 96 px/m (2x the old 48, capped at 2048 px a side). Windows as in the ref:
  *  white trim with a thin dark line (no heavy ink), mid-tone blue-violet glass (never near-black), two diagonal

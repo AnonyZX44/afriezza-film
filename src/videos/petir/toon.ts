@@ -318,6 +318,11 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
+  const nx = cx + 2 * u * facing;
+  p.stroke([[nx, cy + 3 * u], [nx - 1.5 * u * facing, cy + 9 * u], [nx + 4.5 * u * facing, cy + 10.5 * u]], 1.7 * u, shade(skin, 0.78));
+  p.ell(nx + 4 * u * facing, cy + 10.6 * u, 1.5 * u, 1.1 * u, shade(skin, 0.66));
+  p.stroke([[cx - 41 * u * facing, cy - 3 * u], [cx - 43 * u * facing, cy + 4 * u], [cx - 41 * u * facing, cy + 11 * u]], 1.4 * u, shade(skin, 0.8));
+  p.ell(cx - 44.5 * u * facing, cy + 4 * u, 3.2 * u, 5 * u, shade(skin, 0.93), 1.3 * u);
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
@@ -326,6 +331,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   if (detail === "mole") p.ell(cx - 24 * u, cy + 9 * u, 2.1 * u, 2.1 * u, "#6b4433");
   if (detail === "freckles") for (const [dx, dy] of [[-22, 6], [-14, 9], [-26, 12], [22, 6], [14, 9], [26, 12]] as [number, number][]) p.ell(cx + dx * u, cy + dy * u, 1.1 * u, 1.1 * u, "#b97a5a");
   if (detail === "wrinkle") {
+    p.ell(cx + 27 * u, cy + 12 * u, 2.2 * u, 2.2 * u, "#6b4433");
     p.stroke([[cx - 34 * u, cy - 12 * u], [cx - 26 * u, cy - 10 * u]], 1.1 * u, "#c99878");
     p.stroke([[cx - 33 * u, cy - 6 * u], [cx - 25 * u, cy - 5 * u]], 1.1 * u, "#c99878");
     p.stroke([[cx + 33 * u, cy - 12 * u], [cx + 26 * u, cy - 10 * u]], 1.1 * u, "#c99878");
@@ -347,7 +353,8 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
   if (expr === "nervous") p.ell(hx - 30 * u, hy - 24 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
   if (detail === "mole") p.ell(hx + 20 * u, hy + 13 * u, 2 * u, 2 * u, "#6b4433");
   if (detail === "freckles") for (const [dx, dy] of [[14, 8], [20, 11], [9, 12]] as [number, number][]) p.ell(hx + dx * u, hy + dy * u, 1.1 * u, 1.1 * u, "#b97a5a");
-  if (detail === "wrinkle") p.stroke([[hx + 26 * u, hy - 6 * u], [hx + 19 * u, hy - 4 * u]], 1.1 * u, "#c99878");
+  if (detail === "wrinkle") { p.stroke([[hx + 26 * u, hy - 6 * u], [hx + 19 * u, hy - 4 * u]], 1.1 * u, "#c99878"); p.ell(hx + 30 * u, hy + 12 * u, 2 * u, 2 * u, "#6b4433"); }
+  p.ell(hx - 9 * u, hy + 3 * u, 3.4 * u, 5.4 * u, shade(skin, 0.9), 1.3 * u);
 };
 
 // ---------------- hats ----------------
@@ -417,6 +424,10 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;
       p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);
+      for (const [dx, ln, bend] of [[-26, 20, 5], [-14, 26, 9], [-2, 22, 4], [11, 27, 8], [23, 18, 3]] as [number, number, number][]) {
+        const x0 = cx + (side ? dx * 0.6 : dx) * u * s, y0 = cut - (side ? 26 : 22) * u;
+        p.stroke([[x0, y0], [x0 + bend * u * s, y0 + ln * 0.55 * u], [x0 + bend * 1.6 * u * s, y0 + ln * u]], 1.15 * u, mul(o.hair ?? "#241a12", 0.72));
+      }
     }
     if (o.hat === "cap") {
       const deg = (a * 180) / Math.PI;
@@ -439,6 +450,9 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const [bx, by] = R([[cx + (side ? 5 * u : 0), crown + 0.1 * HH]])[0];
     p.arc(bx, by, 0.53 * W, 0.24 * HH, 196, 344, 8 * u, col);
     p.arc(bx, by, 0.53 * W - 6 * u, 0.21 * HH, 208, 332, 1.1 * u, shade(col, 0.7));
+    p.stroke([[bx - 0.34 * W, by + 0.1 * HH], [bx - 0.3 * W, by + 0.24 * HH], [bx - 0.19 * W, by + 0.34 * HH]], 1.3 * u, shade(col, 0.72));
+    p.stroke([[bx + 0.33 * W, by + 0.1 * HH], [bx + 0.29 * W, by + 0.25 * HH], [bx + 0.17 * W, by + 0.35 * HH]], 1.3 * u, shade(col, 0.72));
+    p.ell(bx - 0.33 * W, by + 0.06 * HH, 2 * u, 2 * u, "#e8c45a");
     if (!side) {
       p.stroke([[cx - 0.5 * W, hc + 0.35 * HH], [cx - 0.52 * W, hc + 0.75 * HH]], 2 * u, shade(col, 0.75), "round");
       p.stroke([[cx + 0.5 * W, hc + 0.35 * HH], [cx + 0.52 * W, hc + 0.75 * HH]], 2 * u, shade(col, 0.75), "round");

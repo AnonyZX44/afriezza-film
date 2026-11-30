@@ -60,7 +60,7 @@ export const makeFx = (cards: Cards, key: string, w: number, h: number, k: numbe
 export const OUTFITS = {
   rian: { ...KID, jacket: "#e8853c", hat: "hair", hair: "#241a12", pants: "#3e5f8a", detail: "freckles" as const, build: "kid" as const },
   nenek: { ...townsfolk(2), jacket: "#6f5aa0", dress: "#b8543f", hat: "hijab", hijab: "#7b3f5e", hair: "#e9e4dc", skin: "#e9c39c", detail: "wrinkle" as const, build: "stout" as const },
-  warga: townsfolk(0),
+  warga: { ...townsfolk(0), detail: "mole" as const },
 };
 
 export const lightAngle = (sun: THREE.Vector3, right: THREE.Vector3, mirror = false) => {
