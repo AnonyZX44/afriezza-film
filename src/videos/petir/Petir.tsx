@@ -61,6 +61,7 @@ const Inner: React.FC = () => {
     cam.updateProjectionMatrix();
     const target = new THREE.Vector3(pose.look[0], pose.look[1], pose.look[2]);
     cam.lookAt(target);
+    cam.rotation.z += Math.sin(t * 0.7) * 0.0045 + Math.sin(t * 2.3 + 0.6) * 0.0018;
     world.update(t, cam, target);
     noInkFallback(world.root);
 

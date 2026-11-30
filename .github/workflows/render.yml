@@ -23,6 +23,10 @@ on:
         description: inputProps JSON
         required: false
         default: "{}"
+      stills:
+        description: frame list untuk still, contoh 480,1500 (kosong = video)
+        required: false
+        default: ""
 
 jobs:
   render:
@@ -50,11 +54,19 @@ jobs:
             printf '%s' '${{ inputs.props }}' > props.json
             PROP="--props=props.json"
           fi
-          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4" \
-            --codec=h264 --crf=16 --concurrency=${{ inputs.concurrency }} --scale=${{ inputs.scale }} $ARGS $PROP
+          if [ -n "${{ inputs.stills }}" ]; then
+            for f in $(echo "${{ inputs.stills }}" | tr ',' ' '); do
+              npx remotion still src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}-$f.png" --frame=$f --scale=${{ inputs.scale }} $PROP
+            done
+          else
+            npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4" \
+              --codec=h264 --crf=16 --concurrency=${{ inputs.concurrency }} --scale=${{ inputs.scale }} $ARGS $PROP
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.composition }}
-          path: out/*.mp4
+          path: |
+            out/*.mp4
+            out/*.png
           retention-days: 30

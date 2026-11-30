@@ -9,22 +9,22 @@ export type Shot = {
   fov: number; light: "day" | "porch";
 };
 
-const S = (t0: number, t1: number, from: [number, number, number], look: [number, number, number], fov: number, light: "day" | "porch" = "day", to = from): Shot => ({ t0, t1, from, to, look, fov, light });
+const S = (t0: number, t1: number, from: [number, number, number], to: [number, number, number], look: [number, number, number], fov: number, light: "day" | "porch" = "day"): Shot => ({ t0, t1, from, to, look, fov, light });
 
 export const SHOTS: Shot[] = [
-  S(0, 5.2, [0, 2.4, 17], [0, 2.2, -6], 38),
-  S(5.2, 21.4, [-7, 2.0, 14], [1, 1.8, -5], 40),
-  S(21.4, 26.7, [1.5, 1.9, 6.5], [4.2, 1.25, 0], 34, "porch"),
-  S(26.7, 36.8, [0.8, 1.7, 5.6], [4.4, 1.3, 0.4], 30, "porch"),
-  S(36.8, 44.3, [5.6, 1.55, 5.2], [3.2, 1.35, 0.2], 30, "porch"),
-  S(44.3, 58.8, [0.5, 1.8, 4.4], [4.1, 1.4, 0.1], 32, "porch"),
-  S(58.8, 65.2, [-4, 1.4, 9], [2.2, 9, -30], 34),
-  S(65.2, 79.6, [2.6, 1.7, 4.6], [4.6, 1.3, 0], 32, "porch"),
-  S(79.6, 87.2, [5.2, 1.6, 3.6], [4.0, 1.2, -0.4], 34, "porch"),
-  S(87.2, 96.1, [7.2, 2.6, 9.5], [3.0, 2.2, -4], 38),
-  S(96.1, 111.2, [0.2, 1.9, 5.0], [4.3, 1.35, 0.2], 31, "porch"),
-  S(111.2, 115.7, [-2, 3.0, 14], [2, 3.0, -10], 40),
-  S(115.7, 120.883, [0, 2.6, 18], [0, 2.2, -6], 36),
+  S(0, 5.2, [0, 3.4, 27], [0, 3.2, 25], [0, 3.0, -6], 54),
+  S(5.2, 21.4, [-12, 2.9, 18], [-3, 2.6, 14], [2.5, 2.4, -4], 52),
+  S(21.4, 26.7, [1.6, 2.1, 7.2], [2.2, 2.0, 6.2], [5.8, 1.3, -2.2], 46, "porch"),
+  S(26.7, 36.8, [3.0, 1.95, 5.4], [3.6, 1.9, 4.6], [5.9, 1.4, -2.6], 42, "porch"),
+  S(36.8, 44.3, [6.9, 1.85, 4.2], [6.5, 1.8, 3.6], [4.9, 1.3, -2.5], 42, "porch"),
+  S(44.3, 58.8, [2.0, 2.1, 6.4], [2.6, 2.0, 5.6], [5.9, 1.55, -2.5], 47, "porch"),
+  S(58.8, 65.2, [2.0, 2.0, 11], [2.3, 2.0, 10], [2.0, 11.5, -30], 48),
+  S(65.2, 79.6, [2.2, 2.1, 6.6], [2.7, 2.0, 5.8], [5.9, 1.5, -2.4], 46, "porch"),
+  S(79.6, 87.2, [4.0, 1.75, 4.0], [4.3, 1.7, 3.4], [5.6, 1.3, -2.4], 40, "porch"),
+  S(87.2, 96.1, [9, 3.4, 16], [8, 3.2, 14], [2.0, 2.6, -4], 55),
+  S(96.1, 111.2, [3.6, 2.05, 5.4], [3.9, 2.0, 4.8], [5.9, 1.45, -2.5], 44, "porch"),
+  S(111.2, 115.7, [0, 3.6, 20], [0, 3.5, 19], [1.5, 10.5, -30], 57),
+  S(115.7, 120.883, [0, 3.5, 28], [0, 3.4, 26], [0, 3.1, -6], 55),
 ];
 
 export const FLASHES = [26.703, 58.4, 81.444, 104.6, 110.4];
@@ -50,12 +50,7 @@ export const camAt = (t: number, frames: number): CamPose => {
   const lerp = (a: number[], b: number[]) => a.map((v, i) => v + (b[i] - v) * u) as [number, number, number];
   const drift = Math.sin(t * 0.6) * 0.03;
   const pos = lerp(s.from, s.to);
-  const dx = s.look[0] - pos[0], dy = s.look[1] - pos[1], dz = s.look[2] - pos[2];
-  const len = Math.hypot(dx, dy, dz) || 1;
-  pos[0] += (dx / len) * 0.32 * u;
-  pos[1] += (dy / len) * 0.32 * u;
-  pos[2] += (dz / len) * 0.32 * u;
-  return { pos, look: [s.look[0], s.look[1] + drift, s.look[2]], fov: s.fov - 1.1 * u };
+  return { pos, look: [s.look[0], s.look[1] + drift, s.look[2]], fov: s.fov - 0.9 * u };
 };
 
 export const flashAmount = (t: number) => {
