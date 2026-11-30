@@ -3,6 +3,7 @@ import {Tes} from "./Tes";
 import {Eleven, calculateElevenMetadata} from "./Eleven";
 import {Film, calculateFilmMetadata} from "./film/Film";
 import {Petir} from "./videos/petir/Petir";
+import {PetirTest} from "./videos/petir/TestCanvas";
 import {TOTAL} from "./videos/petir/story";
 
 export const RemotionRoot: React.FC = () => {
@@ -35,6 +36,14 @@ export const RemotionRoot: React.FC = () => {
         id="Petir"
         component={Petir}
         durationInFrames={TOTAL}
+        fps={60}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PetirTest"
+        component={PetirTest}
+        durationInFrames={2}
         fps={60}
         width={1080}
         height={1920}
