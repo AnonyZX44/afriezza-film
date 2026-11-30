@@ -85,7 +85,7 @@ export const Petir: React.FC = () => {
       <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }} camera={{ fov: 38, near: 0.2, far: 600 }}>
         <Inner />
       </ThreeCanvas>
-      {flash > 0 && <AbsoluteFill style={{ background: "#eaf2ff", opacity: flash * 0.55 }} />}
+      {flash > 0 && <AbsoluteFill style={{ background: "#e8f0ff", opacity: flash * 0.72, mixBlendMode: "screen" }} />}
       <Audio src={staticFile("petir/mix.mp3")} />
     </AbsoluteFill>
   );

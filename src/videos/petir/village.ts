@@ -368,14 +368,14 @@ export class Village {
       this.palms.push(m);
     }
 
-    const bushMat = twoTone(new THREE.MeshLambertMaterial({ color: 0x3d6b45 }));
+    const bushMat = twoTone(new THREE.MeshLambertMaterial({ color: 0x39603f }));
     const bushGeo = new THREE.SphereGeometry(1, 8, 6);
-    for (let i = 0; i < 26; i++) {
-      const bx = -24 + i * 2.05 + ((i * 13) % 7) / 7;
-      const bz = 10.6 + ((i * 29) % 5) / 6;
+    for (let i = 0; i < 18; i++) {
+      const bx = -26 + i * 3.1 + ((i * 13) % 7) / 7;
+      const bz = -14.5 - ((i * 29) % 5) / 4;
       const bush = new THREE.Mesh(bushGeo, bushMat);
-      bush.position.set(bx, 0.32 + ((i * 7) % 4) / 20, bz);
-      bush.scale.set(0.7 + ((i * 11) % 6) / 10, 0.55 + ((i * 5) % 5) / 12, 0.6);
+      bush.position.set(bx, 0.3 + ((i * 7) % 4) / 22, bz);
+      bush.scale.set(0.9 + ((i * 11) % 6) / 10, 0.7 + ((i * 5) % 5) / 12, 0.8);
       bush.castShadow = true; bush.receiveShadow = true;
       this.root.add(bush);
     }
