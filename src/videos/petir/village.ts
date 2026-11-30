@@ -129,7 +129,7 @@ export class Village {
     rep(grassMap, 30, 30);
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(240, 240),
-      twoTone(new THREE.MeshLambertMaterial({ map: grassMap, color: 0x93a88e })),
+      twoTone(new THREE.MeshLambertMaterial({ map: grassMap, color: 0x74906f })),
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
@@ -234,9 +234,9 @@ export class Village {
 
     const fence = new THREE.Group();
     for (let fx = -20; fx <= 22; fx += 2.2) {
-      box(0.1, 1.0, 0.1, woodMid, fx, 0.5, 7.6, fence);
-      box(0.08, 0.12, 2.2, woodMid, fx, 0.72, 6.7, fence);
-      box(0.08, 0.12, 2.2, woodMid, fx, 0.38, 6.7, fence);
+      box(0.1, 1.0, 0.1, woodMid, fx, 0.5, 9.4, fence);
+      box(0.08, 0.12, 2.2, woodMid, fx, 0.72, 8.5, fence);
+      box(0.08, 0.12, 2.2, woodMid, fx, 0.38, 8.5, fence);
     }
     this.root.add(fence);
 
@@ -251,10 +251,14 @@ export class Village {
       post.castShadow = true;
       porch.add(post);
     }
-    for (const pz of [-1.0, -4.2]) {
+    for (const pz of [-4.2]) {
       box(6.8, 0.1, 0.1, woodMid, 6.5, 2.0, pz, porch);
       box(6.8, 0.08, 0.08, woodMid, 6.5, 1.0, pz, porch);
       for (let rx = 3.4; rx <= 9.6; rx += 0.62) box(0.05, 0.95, 0.05, woodMid, rx, 1.5, pz, porch);
+    }
+    for (const px of [3.2, 9.8]) {
+      box(0.1, 0.1, 3.2, woodMid, px, 2.0, -2.6, porch);
+      box(0.08, 0.08, 3.2, woodMid, px, 1.0, -2.6, porch);
     }
     const roofP = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.16, 4.1), twoTone(new THREE.MeshLambertMaterial({ map: rRoof2, color: 0xb07a5e })));
     roofP.position.set(6.5, 2.85, -2.6);
@@ -310,7 +314,7 @@ export class Village {
     for (let i = 0; i < 46; i++) {
       const m = new THREE.Mesh(splashGeo, new THREE.MeshBasicMaterial({ color: 0xbcd2e8, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
       m.rotation.x = -Math.PI / 2;
-      m.position.set((Math.random() - 0.5) * 30, 0.04, (Math.random() - 0.5) * 26 + 6);
+      m.position.set((Math.random() - 0.5) * 7.2, 0.04, (Math.random() - 0.5) * 18 + 4);
       m.layers.set(2);
       this.root.add(m);
       this.splashes.push(m);
@@ -368,9 +372,9 @@ export class Village {
     const mk = (outfit: any, expr: any, blink: boolean, seed: number) => (p: Pen) => drawPerson(p, outfit, { expr, blink, seed, light: 0.9 });
     const texOf = (name: string, outfit: any, expr: any, blink: boolean, seed: number) => this.cards.texture(name + "|" + key, 1200, 2000, 2, mk(outfit, expr, blink, seed));
     const apply = (mesh: THREE.Mesh | null, tex: THREE.Texture) => { if (!mesh) return; const m = mesh.material as THREE.MeshLambertMaterial; m.map = tex; m.needsUpdate = true; };
-    if (!this.rian) { this.rian = makeChar(this.cards, "rian|" + key, mk(OUTFITS.rian, e.rian, rb, 3), 1.15); this.root.add(this.rian); this.rian.position.set(5.0, 0.33, -2.0); }
+    if (!this.rian) { this.rian = makeChar(this.cards, "rian|" + key, mk(OUTFITS.rian, e.rian, rb, 3), 1.22); this.root.add(this.rian); this.rian.position.set(5.05, 0.33, -1.85); }
     else apply(this.rian, texOf("rian", OUTFITS.rian, e.rian, rb, 3));
-    if (!this.nenek) { this.nenek = makeChar(this.cards, "nenek|" + key, mk(OUTFITS.nenek, e.nenek, nb, 6), 1.6); this.root.add(this.nenek); this.nenek.position.set(7.0, 0.33, -2.7); }
+    if (!this.nenek) { this.nenek = makeChar(this.cards, "nenek|" + key, mk(OUTFITS.nenek, e.nenek, nb, 6), 1.72); this.root.add(this.nenek); this.nenek.position.set(6.65, 0.33, -2.05); }
     else apply(this.nenek, texOf("nenek", OUTFITS.nenek, e.nenek, nb, 6));
     if (!this.warga) { this.warga = makeChar(this.cards, "warga|" + key, mk(OUTFITS.warga, "neutral", false, 9), 1.62); this.root.add(this.warga); this.warga.position.set(-10, 0, 3.2); }
   }
