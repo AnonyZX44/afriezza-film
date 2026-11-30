@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { Cards, makeChar, makeFx, drawPerson, OUTFITS } from "./sprites";
 import { Pen } from "./toon";
 import { twoTone } from "./shade";
-import { grassHD, stoneHD, planks, pebbles, roof as roofTex, rep } from "./paint";
+import { cobble, grassHD, stoneHD, planks, pebbles, roof as roofTex, rep } from "./paint";
 import { flashAmount } from "./story";
 
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, key = "") => {
@@ -17,26 +17,36 @@ const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
 
 const skyCanvas = () => canvasTex(1024, 768, (g) => {
   const gr = g.createLinearGradient(0, 0, 0, 768);
-  gr.addColorStop(0, "#101a30");
-  gr.addColorStop(0.34, "#1d2c4c");
-  gr.addColorStop(0.58, "#3d5175");
-  gr.addColorStop(0.8, "#7d8ba3");
-  gr.addColorStop(1, "#b8b2a2");
+  gr.addColorStop(0, "#0e1730");
+  gr.addColorStop(0.3, "#1b2a49");
+  gr.addColorStop(0.55, "#33486c");
+  gr.addColorStop(0.78, "#5c6f8c");
+  gr.addColorStop(1, "#8f938f");
   g.fillStyle = gr;
   g.fillRect(0, 0, 1024, 768);
-  for (let i = 0; i < 30; i++) {
-    const x = (i * 197) % 1024, y = 70 + ((i * 131) % 340), w = 200 + ((i * 73) % 300), h = 30 + ((i * 41) % 50);
-    g.fillStyle = `rgba(${44 + (i % 4) * 9},${54 + (i % 5) * 8},${80 + (i % 6) * 9},0.55)`;
+  const puff = (x: number, y: number, r: number, a: number, tone: string) => {
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, `rgba(${tone},${a})`);
+    rg.addColorStop(0.55, `rgba(${tone},${a * 0.55})`);
+    rg.addColorStop(1, `rgba(${tone},0)`);
+    g.fillStyle = rg;
     g.beginPath();
-    g.ellipse(x, y, w * 0.5, h, 0, 0, Math.PI * 2);
+    g.arc(x, y, r, 0, Math.PI * 2);
     g.fill();
-    g.beginPath();
-    g.ellipse(x + w * 0.24, y - h * 0.55, w * 0.32, h * 0.85, 0, 0, Math.PI * 2);
-    g.fill();
+  };
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 233) % 1150 - 60, y = 90 + ((i * 137) % 330);
+    const r = 90 + ((i * 71) % 150);
+    const dark = i % 3 !== 0;
+    puff(x, y, r, dark ? 0.3 : 0.16, dark ? "26,34,56" : "96,108,132");
   }
-  for (let i = 0; i < 700; i++) {
-    g.fillStyle = `rgba(255,255,255,${0.02 + ((i * 37) % 10) / 500})`;
-    g.fillRect((i * 811) % 1024, (i * 577) % 700, 1.4, 1.4);
+  for (let i = 0; i < 26; i++) {
+    const x = (i * 151) % 1100 - 40, y = 330 + ((i * 89) % 220);
+    puff(x, y, 120 + ((i * 53) % 120), 0.26, "116,124,138");
+  }
+  for (let i = 0; i < 260; i++) {
+    g.fillStyle = `rgba(210,224,255,${0.03 + ((i * 37) % 10) / 700})`;
+    g.fillRect((i * 811) % 1024, (i * 577) % 620, 1.2, 1.2);
   }
 }, "sky");
 
@@ -129,7 +139,7 @@ export class Village {
     rep(grassMap, 30, 30);
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(240, 240),
-      twoTone(new THREE.MeshLambertMaterial({ map: grassMap, color: 0xcfd6bc })),
+      twoTone(new THREE.MeshLambertMaterial({ map: grassMap, color: 0xa2ab8a })),
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
@@ -141,29 +151,15 @@ export class Village {
     grit.position.set(2, 0.012, 2);
     this.root.add(grit);
 
-    const tuftGeo = new THREE.ConeGeometry(0.045, 0.3, 4);
-    const tuftMat = twoTone(new THREE.MeshLambertMaterial({ color: 0x4e6b38 }));
-    for (let i = 0; i < 320; i++) {
-      const a = (i * 2.39996);
-      const rad = 2.4 + ((i * 17) % 100) / 100 * 16;
-      const tx = Math.cos(a) * rad * 1.5, tz = Math.sin(a) * rad * 0.9 + 4;
-      if (Math.abs(tx) < 4.6) continue;
-      const m = new THREE.Mesh(tuftGeo, tuftMat);
-      m.position.set(tx, 0.15, tz);
-      m.rotation.y = a;
-      m.scale.setScalar(0.7 + ((i * 7) % 10) / 14);
-      this.root.add(m);
-    }
-
-    const roadMap = stoneHD("road", ["#8a8278", "#7a736a", "#948c80", "#6d6862"], "#57534c");
-    rep(roadMap, 5, 34);
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 160), twoTone(new THREE.MeshLambertMaterial({ map: roadMap, color: 0xa8a399 })));
+    const roadMap = cobble();
+    rep(roadMap, 4, 38);
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 160), twoTone(new THREE.MeshLambertMaterial({ map: roadMap, color: 0xa9a291 })));
     road.rotation.x = -Math.PI / 2;
     road.position.set(0, 0.02, 0);
     road.receiveShadow = true;
     this.root.add(road);
 
-    const puddleMat = new THREE.MeshBasicMaterial({ color: 0x3d4f6a, transparent: true, opacity: 0.55 });
+    const puddleMat = new THREE.MeshBasicMaterial({ color: 0x62789b, transparent: true, opacity: 0.38 });
     for (const [px, pz, pw, ph] of [[-2.5, 3, 1.6, 0.5], [3.2, -1, 1.1, 0.4], [-1, -6, 1.4, 0.45], [5.5, 5, 1.8, 0.55]] as [number, number, number, number][]) {
       const pud = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), puddleMat);
       pud.rotation.x = -Math.PI / 2;
@@ -271,11 +267,6 @@ export class Village {
       post.castShadow = true;
       porch.add(post);
     }
-    for (const pz of [-4.2]) {
-      box(6.8, 0.1, 0.1, woodMid, 6.5, 2.0, pz, porch);
-      box(6.8, 0.08, 0.08, woodMid, 6.5, 1.0, pz, porch);
-      for (let rx = 3.4; rx <= 9.6; rx += 0.62) box(0.05, 0.95, 0.05, woodMid, rx, 1.5, pz, porch);
-    }
     for (const px of [3.2, 9.8]) {
       box(0.1, 0.1, 3.2, woodMid, px, 2.0, -2.6, porch);
       box(0.08, 0.08, 3.2, woodMid, px, 1.0, -2.6, porch);
@@ -309,9 +300,12 @@ export class Village {
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.26, 0.5, 10), twoTone(new THREE.MeshLambertMaterial({ color: 0x9a5f43 })));
     pot.position.set(4.0, 0.58, -1.5);
     this.root.add(pot);
-    const leaves = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6), twoTone(new THREE.MeshLambertMaterial({ color: 0x3f7a44 })));
-    leaves.position.set(4.0, 1.0, -1.5);
-    this.root.add(leaves);
+    for (const [lx, ly, lz, s2] of [[0.0, 1.06, 0.0, 0.34], [-0.26, 0.96, 0.12, 0.24], [0.24, 0.98, -0.1, 0.22], [0.06, 0.9, 0.26, 0.18]] as [number, number, number, number][]) {
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(s2, 7, 5), twoTone(new THREE.MeshLambertMaterial({ color: lx > 0 ? 0x3c6f42 : 0x477f4a })));
+      leaf.scale.set(1.15, 0.62, 1.0);
+      leaf.position.set(4.0 + lx, ly, -1.5 + lz);
+      this.root.add(leaf);
+    }
 
     for (const [x, z, s] of [[-17, 3, 1], [-9.5, 6.5, 0.85], [19, 2.5, 0.95], [12, 7, 0.8], [-25, 5, 0.8], [28, 4, 0.9]] as [number, number, number][]) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 6.8), new THREE.MeshBasicMaterial({ map: palmCanvas(x), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }));
@@ -368,7 +362,7 @@ export class Village {
   }
 
   private exprAt(t: number) {
-    let rian = "neutral", nenek = "neutral";
+    let rian = "grin", nenek = "smile_closed";
     if (t >= 26.6 && t < 36.8) rian = "shock";
     if (t >= 36.8 && t < 79.6) rian = "grin";
     if (t >= 79.6 && t < 81.44) rian = "nervous";

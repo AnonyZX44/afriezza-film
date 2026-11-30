@@ -363,12 +363,15 @@ const BONNET = "#e9cf8f", BONNET_BRIM = "#d6b46a";
 const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, side: boolean) => {
   if (o.hat === "hijab") {
     const col = o.hijab ?? "#7b3f5e";
+    const uu = H.a / 50;
     const hb = blobPts(cx - (side ? 10 : 0) * (H.a / 50), hc + 0.02 * 2 * H.b, { ...H, a: H.a * 1.22, b: H.b * 1.18, asym: 0, egg: 0.02, seed: H.seed + 5 });
     p.shadedFill(hb, col, mul(col, SH_CLOTH), light, H.a * 1.22);
     p.inkRing(hb, ow * 0.9, thick);
     const drape = blobPts(cx, hc + H.b * 1.5, { ...H, a: H.a * 1.5, b: H.b * 0.9, asym: 0, egg: 0, seed: H.seed + 9 });
     p.shadedFill(drape, col, mul(col, SH_CLOTH), light, H.a * 1.4);
     p.inkRing(drape, ow * 0.9, thick);
+    p.stroke([[cx - 0.62 * H.a, hc + 1.15 * H.b], [cx - 0.5 * H.a, hc + 1.55 * H.b], [cx - 0.32 * H.a, hc + 1.72 * H.b]], 1.2 * uu, shade(col, 0.72));
+    p.stroke([[cx + 0.64 * H.a, hc + 1.12 * H.b], [cx + 0.52 * H.a, hc + 1.52 * H.b], [cx + 0.33 * H.a, hc + 1.7 * H.b]], 1.2 * uu, shade(col, 0.72));
     return;
   }
   if (o.hat !== "bonnet") return;
@@ -424,10 +427,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;
       p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);
-      for (const [dx, ln, bend] of [[-26, 20, 5], [-14, 26, 9], [-2, 22, 4], [11, 27, 8], [23, 18, 3]] as [number, number, number][]) {
-        const x0 = cx + (side ? dx * 0.6 : dx) * u * s, y0 = cut - (side ? 26 : 22) * u;
-        p.stroke([[x0, y0], [x0 + bend * u * s, y0 + ln * 0.55 * u], [x0 + bend * 1.6 * u * s, y0 + ln * u]], 1.15 * u, mul(o.hair ?? "#241a12", 0.72));
-      }
+      p.stroke([[cx + s * 6 * u, cut - 34 * u], [cx + s * 15 * u, cut - 24 * u], [cx + s * 9 * u, cut - 12 * u]], 1.3 * u, mul(o.hair ?? "#241a12", 0.66));
     }
     if (o.hat === "cap") {
       const deg = (a * 180) / Math.PI;
@@ -446,17 +446,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.45 * W, 0.05 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
   } else if (o.hat === "hijab") {
-    const col = o.hijab ?? "#7b3f5e";
-    const [bx, by] = R([[cx + (side ? 5 * u : 0), crown + 0.1 * HH]])[0];
-    p.arc(bx, by, 0.53 * W, 0.24 * HH, 196, 344, 8 * u, col);
-    p.arc(bx, by, 0.53 * W - 6 * u, 0.21 * HH, 208, 332, 1.1 * u, shade(col, 0.7));
-    p.stroke([[bx - 0.34 * W, by + 0.1 * HH], [bx - 0.3 * W, by + 0.24 * HH], [bx - 0.19 * W, by + 0.34 * HH]], 1.3 * u, shade(col, 0.72));
-    p.stroke([[bx + 0.33 * W, by + 0.1 * HH], [bx + 0.29 * W, by + 0.25 * HH], [bx + 0.17 * W, by + 0.35 * HH]], 1.3 * u, shade(col, 0.72));
-    p.ell(bx - 0.33 * W, by + 0.06 * HH, 2 * u, 2 * u, "#e8c45a");
-    if (!side) {
-      p.stroke([[cx - 0.5 * W, hc + 0.35 * HH], [cx - 0.52 * W, hc + 0.75 * HH]], 2 * u, shade(col, 0.75), "round");
-      p.stroke([[cx + 0.5 * W, hc + 0.35 * HH], [cx + 0.52 * W, hc + 0.75 * HH]], 2 * u, shade(col, 0.75), "round");
-    }
+    return;
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
