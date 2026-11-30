@@ -46,7 +46,10 @@ jobs:
           ARGS=""
           if [ -n "${{ inputs.frames }}" ]; then ARGS="--frames=${{ inputs.frames }}"; fi
           PROP=""
-          if [ -n "${{ inputs.props }}" ] && [ "${{ inputs.props }}" != "{}" ]; then PROP="--props=${{ inputs.props }}"; fi
+          if [ -n "${{ inputs.props }}" ] && [ "${{ inputs.props }}" != "{}" ]; then
+            printf '%s' '${{ inputs.props }}' > props.json
+            PROP="--props=props.json"
+          fi
           npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.composition }}.mp4" \
             --codec=h264 --crf=16 --concurrency=${{ inputs.concurrency }} --scale=${{ inputs.scale }} $ARGS $PROP
 
