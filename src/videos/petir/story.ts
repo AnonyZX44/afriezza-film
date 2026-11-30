@@ -27,8 +27,8 @@ export const SHOTS: Shot[] = [
   S(115.7, 120.883, [0, 2.6, 18], [0, 2.2, -6], 36),
 ];
 
-export const FLASHES = [26.7, 32.2, 58.4, 81.44, 86.4, 93.2, 104.6, 110.4];
-export const THUNDERS = [29.9, 35.4, 61.6, 86.44, 91.4, 98.5, 109.6, 115.2];
+export const FLASHES = [26.703, 58.4, 81.444, 104.6, 110.4];
+export const THUNDERS = [32.3, 36.8, 61.5, 87.3, 93.9, 105.4, 111.2, 116.0];
 
 export const shotAt = (t: number): Shot => {
   for (let i = SHOTS.length - 1; i >= 0; i--) if (t >= SHOTS[i].t0) return SHOTS[i];
@@ -49,7 +49,13 @@ export const camAt = (t: number, frames: number): CamPose => {
   const u = ease((t - s.t0) / Math.max(0.001, s.t1 - s.t0));
   const lerp = (a: number[], b: number[]) => a.map((v, i) => v + (b[i] - v) * u) as [number, number, number];
   const drift = Math.sin(t * 0.6) * 0.03;
-  return { pos: lerp(s.from, s.to), look: [s.look[0], s.look[1] + drift, s.look[2]], fov: s.fov };
+  const pos = lerp(s.from, s.to);
+  const dx = s.look[0] - pos[0], dy = s.look[1] - pos[1], dz = s.look[2] - pos[2];
+  const len = Math.hypot(dx, dy, dz) || 1;
+  pos[0] += (dx / len) * 0.32 * u;
+  pos[1] += (dy / len) * 0.32 * u;
+  pos[2] += (dz / len) * 0.32 * u;
+  return { pos, look: [s.look[0], s.look[1] + drift, s.look[2]], fov: s.fov - 1.1 * u };
 };
 
 export const flashAmount = (t: number) => {

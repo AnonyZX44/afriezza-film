@@ -84,7 +84,7 @@ export const Petir: React.FC = () => {
     <AbsoluteFill style={{ background: "#0d1420" }}>
       <Canvas />
       {flash > 0 && <AbsoluteFill style={{ background: "#eaf2ff", opacity: flash * 0.75 }} />}
-      <Audio src={staticFile("petir/voice.mp3")} />
+      <Audio src={staticFile("petir/mix.mp3")} />
     </AbsoluteFill>
   );
 };

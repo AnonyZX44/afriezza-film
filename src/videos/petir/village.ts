@@ -231,7 +231,7 @@ export class Village {
 
     const boltTex = boltCanvas();
     this.bolt = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 26), new THREE.MeshBasicMaterial({ map: boltTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-    this.bolt.position.set(-16, 15, -44);
+    this.bolt.position.set(-4.5, 15, -44);
     this.bolt.visible = false;
     this.root.add(this.bolt);
 
@@ -277,12 +277,12 @@ export class Village {
     if (key === this.lastKey) return;
     this.lastKey = key;
     const mk = (outfit: any, expr: any, blink: boolean, seed: number) => (p: Pen) => drawPerson(p, outfit, { expr, blink, seed, light: 0.9 });
-    const rian = makeChar(this.cards, "rian|" + key, mk(OUTFITS.rian, e.rian, rb, 3), 1.12);
-    const nenek = makeChar(this.cards, "nenek|" + key, mk(OUTFITS.nenek, e.nenek, nb, 6), 1.58);
-    if (!this.rian) { this.rian = rian; this.root.add(rian); this.rian.position.set(5.35, 0.34, -2.4); this.rian.rotation.y = 0.42; }
-    else { this.rian.material = rian.material; }
-    if (!this.nenek) { this.nenek = nenek; this.root.add(nenek); this.nenek.position.set(7.5, 0.34, -2.9); this.nenek.rotation.y = -0.32; }
-    else { this.nenek.material = nenek.material; }
+    const texOf = (name: string, outfit: any, expr: any, blink: boolean, seed: number) => this.cards.texture(name + "|" + key, 1200, 2000, 2, mk(outfit, expr, blink, seed));
+    const apply = (mesh: THREE.Mesh | null, tex: THREE.Texture) => { if (!mesh) return; const m = mesh.material as THREE.MeshLambertMaterial; m.map = tex; m.needsUpdate = true; };
+    if (!this.rian) { this.rian = makeChar(this.cards, "rian|" + key, mk(OUTFITS.rian, e.rian, rb, 3), 1.12); this.root.add(this.rian); this.rian.position.set(5.35, 0.34, -2.4); this.rian.rotation.y = 0.42; }
+    else apply(this.rian, texOf("rian", OUTFITS.rian, e.rian, rb, 3));
+    if (!this.nenek) { this.nenek = makeChar(this.cards, "nenek|" + key, mk(OUTFITS.nenek, e.nenek, nb, 6), 1.58); this.root.add(this.nenek); this.nenek.position.set(7.5, 0.34, -2.9); this.nenek.rotation.y = -0.32; }
+    else apply(this.nenek, texOf("nenek", OUTFITS.nenek, e.nenek, nb, 6));
   }
 
   update(t: number, cam: THREE.PerspectiveCamera, look: THREE.Vector3) {
@@ -294,7 +294,7 @@ export class Village {
     this.sun.color.setRGB(0.72 + 0.28 * f.flash, 0.78 + 0.22 * f.flash, 0.95);
     this.skyMat.color.setScalar(1 + 1.8 * f.flash);
     this.bolt.visible = f.bolt === 1;
-    this.bolt.position.x = -18 + Math.sin(Math.floor(t) * 2.1) * 5;
+    this.bolt.position.x = -4.5 + Math.sin(Math.floor(t) * 2.1) * 2.4;
     this.bolt.scale.y = 0.8 + 0.4 * ((Math.floor(t * 8) % 3) / 2);
 
     this.lamp.intensity = 3.2 * Math.min(1, Math.max(0, (t - 3) / 3));
