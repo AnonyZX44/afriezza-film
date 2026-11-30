@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
@@ -19,11 +19,15 @@ const makeBloom = () => {
   return b;
 };
 
+type Toggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; tone: boolean };
+const toggles = (): Toggles => ({ ink: true, lens: true, bloom: true, grade: true, tone: true, ...((getInputProps() as { post?: Partial<Toggles> }).post ?? {}) });
+
 const Inner: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const { camera, scene } = useThree();
   const world = useMemo(() => new Village(), []);
+  const on = useMemo(toggles, []);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
@@ -53,12 +57,12 @@ const Inner: React.FC = () => {
     <>
       <primitive object={world.root} dispose={null} />
       <EffectComposer multisampling={4}>
-        <primitive object={fx.ink} dispose={null} />
-        <primitive object={fx.lens.pre} dispose={null} />
-        <primitive object={fx.lens.main} dispose={null} />
-        <primitive object={fx.bloom} dispose={null} />
-        <primitive object={fx.tone} dispose={null} />
-        <primitive object={fx.grade} dispose={null} />
+        {on.ink ? <primitive object={fx.ink} dispose={null} /> : null}
+        {on.lens ? <primitive object={fx.lens.pre} dispose={null} /> : null}
+        {on.lens ? <primitive object={fx.lens.main} dispose={null} /> : null}
+        {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : null}
+        {on.tone ? <primitive object={fx.tone} dispose={null} /> : null}
+        {on.grade ? <primitive object={fx.grade} dispose={null} /> : null}
       </EffectComposer>
     </>
   );
