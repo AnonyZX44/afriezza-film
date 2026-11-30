@@ -154,12 +154,20 @@ export class Village {
     grit.position.set(2, 0.012, 2);
     this.root.add(grit);
 
-    const roadMap = rep(wetDirt(), 2, 16);
+    const roadMap = rep(wetDirt(), 2, 40);
     const road = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 160), twoTone(new THREE.MeshLambertMaterial({ map: roadMap, color: 0xb3aa98 })));
     road.rotation.x = -Math.PI / 2;
     road.position.set(0, 0.02, 0);
     road.receiveShadow = true;
     this.root.add(road);
+
+    const curbMat = twoTone(new THREE.MeshLambertMaterial({ map: stoneHD("curb", ["#9a9384", "#8b8477", "#a49c8c"], "#6d675c"), color: 0xb5ad9c }));
+    for (const cx of [-4.5, 4.5]) {
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.18, 160), curbMat);
+      curb.position.set(cx, 0.09, 0);
+      curb.receiveShadow = true;
+      this.root.add(curb);
+    }
 
     const puddleMat = new THREE.MeshBasicMaterial({ color: 0x62789b, transparent: true, opacity: 0.38 });
     for (const [px, pz, pw, ph] of [[-2.5, 3, 1.6, 0.5], [3.2, -1, 1.1, 0.4], [-1, -6, 1.4, 0.45], [5.5, 5, 1.8, 0.55]] as [number, number, number, number][]) {
@@ -231,10 +239,31 @@ export class Village {
 
       windowUnit(g, -w * 0.26, h * 0.58, d / 2 + 0.02, 1.0, 1.15, 1);
       windowUnit(g, w * 0.26, h * 0.58, d / 2 + 0.02, 1.0, 1.15, 0);
-      box(1.05, 1.9, 0.08, woodDark, 0, 0.95 + 0.6, d / 2 + 0.02, g);
+      const sillY = h * 0.58 - 0.74;
+      box(1.3, 0.12, 0.34, woodMid, -w * 0.26, sillY, d / 2 + 0.12, g);
+      box(1.02, 0.2, 0.2, twoTone(new THREE.MeshLambertMaterial({ color: 0x7a5238 })), -w * 0.26, sillY + 0.14, d / 2 + 0.2, g);
+      for (let fi = 0; fi < 5; fi++) {
+        const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 5), new THREE.MeshBasicMaterial({ color: [0xd9534f, 0xe8a33d, 0xd9534f, 0xcf6b8e, 0xe8a33d][fi] }));
+        fl.position.set(-w * 0.26 - 0.4 + fi * 0.2, sillY + 0.28, d / 2 + 0.2);
+        g.add(fl);
+      }
+      box(1.24, 2.12, 0.1, woodMid, 0, 1.62, d / 2 + 0.05, g);
+      box(1.05, 1.9, 0.08, woodDark, 0, 0.95 + 0.6, d / 2 + 0.09, g);
       const door = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.8), twoTone(new THREE.MeshLambertMaterial({ color: 0x5a3b2a })));
-      door.position.set(0, 1.55, d / 2 + 0.07);
+      door.position.set(0, 1.55, d / 2 + 0.14);
       g.add(door);
+      for (const [py, ph] of [[2.02, 0.62], [1.24, 0.7]] as [number, number][]) {
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.64, ph), twoTone(new THREE.MeshLambertMaterial({ color: 0x4a3022 })));
+        panel.position.set(0, py, d / 2 + 0.15);
+        g.add(panel);
+        const trim = new THREE.Mesh(new THREE.PlaneGeometry(0.72, ph + 0.08), twoTone(new THREE.MeshLambertMaterial({ color: 0x6a4834 })));
+        trim.position.set(0, py, d / 2 + 0.149);
+        g.add(trim);
+        panel.renderOrder = 1;
+      }
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshBasicMaterial({ color: 0xd8b46a }));
+      knob.position.set(0.31, 1.5, d / 2 + 0.17);
+      g.add(knob);
       box(1.5, 0.18, 0.5, stoneBase, 0, 0.66, d / 2 + 0.28, g);
       box(1.5, 0.18, 0.5, stoneBase, 0, 0.48, d / 2 + 0.5, g);
       g.position.set(x, 0, z);
@@ -330,13 +359,25 @@ export class Village {
       this.root.add(leaf);
     }
 
-    for (const [x, z, s] of [[-17, 3, 1], [-9.5, 6.5, 0.85], [19, 2.5, 0.95], [12, 7, 0.8], [-25, 5, 0.8], [28, 4, 0.9]] as [number, number, number][]) {
+    for (const [x, z, s] of [[-17, 3, 1], [-9.5, 6.5, 0.85], [19, 2.5, 0.95], [12, 7, 0.8], [-25, 5, 0.8], [28, 4, 0.9], [-13.5, 11.5, 1.1], [15.5, 12.5, 1.05], [-30, 10, 1.0], [33, 9.5, 0.95]] as [number, number, number][]) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 6.8), new THREE.MeshBasicMaterial({ map: palmCanvas(x), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }));
       m.position.set(x, 3.4 * s, z);
       m.scale.setScalar(s);
       m.layers.set(2);
       this.root.add(m);
       this.palms.push(m);
+    }
+
+    const bushMat = twoTone(new THREE.MeshLambertMaterial({ color: 0x3d6b45 }));
+    const bushGeo = new THREE.SphereGeometry(1, 8, 6);
+    for (let i = 0; i < 26; i++) {
+      const bx = -24 + i * 2.05 + ((i * 13) % 7) / 7;
+      const bz = 10.6 + ((i * 29) % 5) / 6;
+      const bush = new THREE.Mesh(bushGeo, bushMat);
+      bush.position.set(bx, 0.32 + ((i * 7) % 4) / 20, bz);
+      bush.scale.set(0.7 + ((i * 11) % 6) / 10, 0.55 + ((i * 5) % 5) / 12, 0.6);
+      bush.castShadow = true; bush.receiveShadow = true;
+      this.root.add(bush);
     }
 
     const sky = new THREE.Mesh(new THREE.PlaneGeometry(360, 170), new THREE.MeshBasicMaterial({ map: skyCanvas(), depthWrite: false, fog: false }));
